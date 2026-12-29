@@ -3,8 +3,6 @@ import { products } from "./data/products";
 
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
-import Categories from "./components/Categories";
-import BestSelling from "./components/BestSelling";
 // import ProductFinder from "./components/ProductFinder";
 // import RudrakshaGuide from "./components/RudrakshaGuide";
 // import JaapCounter from "./components/JaapCounter";
@@ -17,7 +15,6 @@ import WishlistDrawer from "./components/WishlistDrawer";
 
 function App() {
   const [currentPage, setCurrentPage] = useState("home");
-  const [selectedCategory, setSelectedCategory] = useState("All");
   const [shopInitialCategory, setShopInitialCategory] =
     useState("All Products");
   const [shopKey, setShopKey] = useState(0);
@@ -132,7 +129,6 @@ function App() {
           <Shop
             key={shopKey}
             initialCategory={shopInitialCategory}
-            onGoHome={() => handleNavigate("home")}
             wishlistIds={wishlistIds}
             onToggleWishlist={handleToggleWishlist}
             onAddToCart={handleAddToCart}
@@ -158,7 +154,6 @@ function App() {
             <Shop
             key={shopKey}
             initialCategory={shopInitialCategory}
-            onGoHome={() => handleNavigate("home")}
             wishlistIds={wishlistIds}
             onToggleWishlist={handleToggleWishlist}
             onAddToCart={handleAddToCart}

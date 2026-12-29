@@ -76,8 +76,6 @@ function ShopProducts({
       </div>
 
       {/* Product Grid or Empty State */}
-      
-{/* Product Grid or Empty State */}
 <div className="shop-products-scroll">
   {products.length === 0 ? (
     <div className="shop-empty-state">

@@ -16,29 +16,6 @@
   margin: 0 auto;
 }
 
-.shop-breadcrumb {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 13px;
-  color: #8a796b;
-  margin-bottom: 16px;
-}
-
-.shop-breadcrumb button {
-  border: none;
-  background: none;
-  color: #6f1d24;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  padding: 0;
-}
-
-.shop-breadcrumb button:hover {
-  text-decoration: underline;
-}
-
 .shop-header-row {
   display: flex;
   align-items: flex-end;

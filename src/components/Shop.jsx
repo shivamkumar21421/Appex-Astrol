@@ -3,7 +3,6 @@ import {
   X,
   ShoppingBag,
   Heart,
-  ChevronRight,
   ExternalLink,
   Sparkles,
 } from "lucide-react";
@@ -14,7 +13,6 @@ import "./Shop.css";
 
 function Shop({
   initialCategory,
-  onGoHome,
   wishlistIds,
   onToggleWishlist,
   onAddToCart,
