@@ -1,0 +1,241 @@
+.shop-product-card {
+  display: flex;
+  flex-direction: column;
+  background-color: #fffaf2;
+  border: 1px solid #eadfcf;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 5px 16px rgba(66, 30, 32, 0.05);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.shop-product-card:hover {
+  transform: translateY(-4px);
+  border-color: #d6b687;
+  box-shadow: 0 14px 26px rgba(66, 30, 32, 0.1);
+}
+
+.shop-product-card.out-of-stock .shop-product-image img {
+  opacity: 0.72;
+}
+
+/* Image */
+
+.shop-product-image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: #eadfcf;
+}
+
+.shop-product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.shop-product-card:hover .shop-product-image img {
+  transform: scale(1.05);
+}
+
+/* Badges */
+
+.shop-badges {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.shop-badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: 999px;
+  box-shadow: 0 3px 10px rgba(66, 30, 32, 0.18);
+}
+
+.shop-badge.bestseller {
+  background-color: #6f1d24;
+  color: #fffaf2;
+}
+
+.shop-badge.new {
+  background-color: #c17a24;
+  color: #fffaf2;
+}
+
+.shop-badge.muted {
+  background-color: #4a3f39;
+  color: #f4ebe0;
+}
+
+/* Wishlist Button */
+
+.shop-wishlist-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #eadfcf;
+  background-color: rgba(255, 250, 242, 0.95);
+  color: #6f1d24;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.shop-wishlist-btn:hover {
+  transform: scale(1.08);
+  border-color: #c17a24;
+  background-color: #ffffff;
+}
+
+.shop-wishlist-btn.saved {
+  background-color: #f8ece4;
+  border-color: #d7a88e;
+}
+
+/* Card Info */
+
+.shop-product-info {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.shop-product-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #b17a25;
+}
+
+.shop-product-meta span:last-child {
+  color: #8a796b;
+  font-weight: 600;
+}
+
+.shop-product-info h3 {
+  font-size: 16.5px;
+  line-height: 1.35;
+  color: #421e20;
+  margin-bottom: 7px;
+}
+
+.shop-product-desc {
+  font-size: 13px;
+  line-height: 1.55;
+  color: #76675c;
+  margin-bottom: 14px;
+}
+
+/* Price */
+
+.shop-product-price {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  margin-bottom: 15px;
+}
+
+.shop-current-price {
+  font-size: 19px;
+  color: #6f1d24;
+}
+
+.shop-old-price {
+  font-size: 13px;
+  color: #95877c;
+}
+
+.shop-discount {
+  font-size: 11px;
+  font-weight: 700;
+  color: #2f6b3d;
+  background-color: #eaf4ec;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+/* Actions */
+
+.shop-card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.shop-add-btn {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid #6f1d24;
+  border-radius: 8px;
+  background-color: #6f1d24;
+  color: #fffaf2;
+  font-size: 13.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.shop-add-btn:hover:not(:disabled) {
+  background-color: #421e20;
+  border-color: #421e20;
+}
+
+.shop-add-btn.added {
+  background-color: #2f6b3d;
+  border-color: #2f6b3d;
+}
+
+.shop-add-btn:disabled {
+  background-color: #c9beb5;
+  border-color: #c9beb5;
+  cursor: not-allowed;
+}
+
+.shop-details-btn {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid #dccab2;
+  border-radius: 8px;
+  background-color: #f8f1e5;
+  color: #421e20;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.shop-details-btn:hover {
+  border-color: #c17a24;
+  background-color: #fff4e0;
+}

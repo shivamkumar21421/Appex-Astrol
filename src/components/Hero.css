@@ -1,0 +1,320 @@
+/* Hero Section with Spiritual Background Image & Warm Overlay */
+/* To use a local image instead, save it to src/assets/ and replace the url(...) below */
+
+.hero {
+  position: relative;
+  min-height: 600px;
+  display: flex;
+  align-items: center;
+  background-color: #421e20;
+  background-image: url("https://images.unsplash.com/photo-1603006905003-be475563bc59?w=1600&q=85");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    rgba(48, 20, 22, 0.92) 0%,
+    rgba(66, 30, 32, 0.8) 48%,
+    rgba(111, 29, 36, 0.48) 100%
+  );
+  z-index: 0;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 88px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+}
+
+/* Left Content */
+
+.hero-content {
+  max-width: 560px;
+}
+
+.hero-tagline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #f5c66b;
+  background-color: rgba(245, 198, 107, 0.14);
+  border: 1px solid rgba(245, 198, 107, 0.35);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  margin-bottom: 24px;
+}
+
+.hero-content h1 {
+  font-size: 56px;
+  line-height: 1.12;
+  letter-spacing: -0.6px;
+  color: #fffaf2;
+  margin-bottom: 22px;
+}
+
+.hero-content h1 span {
+  display: block;
+  color: #f5c66b;
+}
+
+.hero-description {
+  color: #efe4d6;
+  font-size: 17px;
+  line-height: 1.75;
+  max-width: 480px;
+  margin-bottom: 34px;
+}
+
+/* Buttons */
+
+.hero-buttons {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.hero-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background-color: #c17a24;
+  color: #fffaf2;
+  padding: 14px 26px;
+  text-decoration: none;
+  border-radius: 8px;
+  border: 1px solid #d4923e;
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.hero-btn:hover {
+  background-color: #a9691c;
+  transform: translateY(-2px);
+}
+
+.hero-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 13px 22px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 250, 242, 0.45);
+  background-color: rgba(255, 250, 242, 0.08);
+  color: #fffaf2;
+  text-decoration: none;
+  font-size: 14.5px;
+  font-weight: 600;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.hero-link:hover {
+  background-color: rgba(255, 250, 242, 0.18);
+  border-color: #f5c66b;
+}
+
+/* Bottom Text */
+
+.hero-bottom-text {
+  margin-top: 46px;
+  color: #e4d4bf;
+  font-size: 13px;
+  letter-spacing: 0.9px;
+}
+
+/* Right Visual Medallion */
+
+.hero-visual {
+  width: 390px;
+  height: 390px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.hero-circle {
+  width: 310px;
+  height: 310px;
+  border: 2px solid rgba(245, 198, 107, 0.72);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(
+    circle,
+    rgba(245, 220, 169, 0.24),
+    rgba(193, 122, 36, 0.22),
+    rgba(66, 30, 32, 0.45)
+  );
+  backdrop-filter: blur(4px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+.hero-inner-circle {
+  width: 185px;
+  height: 185px;
+  border: 2px solid #f5dca9;
+  border-radius: 50%;
+  background-color: rgba(111, 29, 36, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 0 25px rgba(245, 198, 107, 0.2);
+}
+
+.hero-inner-circle span {
+  font-size: 86px;
+  line-height: 1;
+  color: #f5dca9;
+}
+
+/* Floating Card */
+
+.hero-floating-card {
+  position: absolute;
+  bottom: 24px;
+  left: -20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: #fffaf2;
+  border: 1px solid #eadfcf;
+  padding: 15px 18px;
+  border-radius: 10px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  color: #c17a24;
+}
+
+.hero-floating-card h4 {
+  color: #421e20;
+  font-size: 13.5px;
+  margin-bottom: 2px;
+}
+
+.hero-floating-card p {
+  color: #76675c;
+  font-size: 11.5px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 960px) {
+  .hero-inner {
+    padding: 72px 5%;
+    gap: 32px;
+  }
+
+  .hero-content h1 {
+    font-size: 44px;
+  }
+
+  .hero-visual {
+    width: 310px;
+    height: 310px;
+  }
+
+  .hero-circle {
+    width: 250px;
+    height: 250px;
+  }
+
+  .hero-inner-circle {
+    width: 148px;
+    height: 148px;
+  }
+
+  .hero-inner-circle span {
+    font-size: 68px;
+  }
+}
+
+@media (max-width: 720px) {
+  .hero {
+    min-height: auto;
+  }
+
+  .hero-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(48, 20, 22, 0.88) 0%,
+      rgba(66, 30, 32, 0.82) 100%
+    );
+  }
+
+  .hero-inner {
+    flex-direction: column;
+    text-align: center;
+    padding: 64px 20px 56px;
+    gap: 36px;
+  }
+
+  .hero-tagline {
+    font-size: 12px;
+  }
+
+  .hero-content h1 {
+    font-size: 38px;
+  }
+
+  .hero-description {
+    font-size: 15px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .hero-bottom-text {
+    margin-top: 28px;
+    font-size: 12px;
+  }
+
+  .hero-visual {
+    width: 260px;
+    height: 260px;
+  }
+
+  .hero-circle {
+    width: 220px;
+    height: 220px;
+  }
+
+  .hero-inner-circle {
+    width: 132px;
+    height: 132px;
+  }
+
+  .hero-inner-circle span {
+    font-size: 60px;
+  }
+
+  .hero-floating-card {
+    left: 50%;
+    bottom: -4px;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    padding: 10px 14px;
+  }
+}

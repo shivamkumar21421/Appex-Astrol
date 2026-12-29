@@ -1,0 +1,276 @@
+.jaap-section {
+  padding: 96px 6%;
+  background-color: #fffaf2;
+}
+
+.jaap-heading {
+  text-align: center;
+  max-width: 620px;
+  margin: 0 auto 44px;
+}
+
+.jaap-subtitle {
+  color: #b17a25;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2.4px;
+  margin-bottom: 12px;
+}
+
+.jaap-heading h2 {
+  color: #421e20;
+  font-size: 40px;
+  line-height: 1.2;
+  letter-spacing: -0.3px;
+  margin-bottom: 14px;
+}
+
+.jaap-heading h2 span {
+  color: #c17a24;
+}
+
+.jaap-description {
+  color: #6b5b50;
+  font-size: 15.5px;
+  line-height: 1.7;
+}
+
+.jaap-card {
+  max-width: 640px;
+  margin: 0 auto;
+  background-color: #f8f1e5;
+  border: 1px solid #e4d4be;
+  border-radius: 18px;
+  padding: 40px 32px;
+  text-align: center;
+  box-shadow: 0 10px 28px rgba(66, 30, 32, 0.06);
+}
+
+.jaap-controls-group {
+  margin-bottom: 30px;
+}
+
+.jaap-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: #847263;
+  margin-bottom: 10px;
+}
+
+.jaap-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.jaap-pill {
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1px solid #d7c3a8;
+  background-color: #fffaf2;
+  color: #5c493e;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.jaap-pill:hover {
+  border-color: #c17a24;
+}
+
+.jaap-pill.active {
+  background-color: #6f1d24;
+  border-color: #6f1d24;
+  color: #fffaf2;
+}
+
+/* Circular Progress Ring */
+
+.jaap-ring {
+  width: 228px;
+  height: 228px;
+  border-radius: 50%;
+  margin: 0 auto 30px;
+  padding: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 26px rgba(66, 30, 32, 0.08);
+  transition: background 0.25s ease;
+}
+
+.jaap-ring-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background-color: #fffaf2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+
+.jaap-chant-display {
+  font-size: 12.5px;
+  color: #a36b12;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.jaap-number {
+  font-size: 58px;
+  line-height: 1;
+  color: #421e20;
+  margin-bottom: 6px;
+}
+
+.jaap-target-text {
+  font-size: 13px;
+  color: #847263;
+}
+
+/* Action Buttons */
+
+.jaap-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.jaap-primary-btn {
+  padding: 14px 32px;
+  border: none;
+  border-radius: 999px;
+  background-color: #6f1d24;
+  color: #fffaf2;
+  font-size: 16px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(111, 29, 36, 0.22);
+  transition: background-color 0.2s ease, transform 0.12s ease;
+}
+
+.jaap-primary-btn:hover {
+  background-color: #421e20;
+}
+
+.jaap-primary-btn:active {
+  transform: scale(0.97);
+}
+
+.jaap-secondary-btn {
+  padding: 11px 17px;
+  border-radius: 999px;
+  border: 1px solid #d7c3a8;
+  background-color: #fffaf2;
+  color: #6f1d24;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.jaap-secondary-btn:hover:not(:disabled) {
+  background-color: #ffffff;
+  border-color: #c17a24;
+}
+
+.jaap-secondary-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Footer Stats */
+
+.jaap-footer {
+  padding-top: 22px;
+  border-top: 1px solid #e0cfba;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.jaap-target-selector {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.jaap-target-selector .jaap-label {
+  margin: 0 4px 0 0;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.jaap-num-btn {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid #d7c3a8;
+  background-color: #fffaf2;
+  color: #5c493e;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.jaap-num-btn.active {
+  background-color: #6f1d24;
+  border-color: #6f1d24;
+  color: #fffaf2;
+}
+
+.jaap-rounds {
+  font-size: 14px;
+  color: #5c493e;
+}
+
+.jaap-rounds strong {
+  color: #6f1d24;
+  font-size: 17px;
+}
+
+@media (max-width: 580px) {
+  .jaap-section {
+    padding: 64px 20px;
+  }
+
+  .jaap-heading h2 {
+    font-size: 30px;
+  }
+
+  .jaap-card {
+    padding: 28px 18px;
+  }
+
+  .jaap-ring {
+    width: 198px;
+    height: 198px;
+  }
+
+  .jaap-number {
+    font-size: 48px;
+  }
+
+  .jaap-footer {
+    justify-content: center;
+    text-align: center;
+  }
+}
