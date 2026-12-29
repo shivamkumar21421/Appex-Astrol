@@ -5,11 +5,11 @@ import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Categories from "./components/Categories";
 import BestSelling from "./components/BestSelling";
-import ProductFinder from "./components/ProductFinder";
-import RudrakshaGuide from "./components/RudrakshaGuide";
-import JaapCounter from "./components/JaapCounter";
-import WhyChooseUs from "./components/WhyChooseUs";
-import About from "./components/About";
+// import ProductFinder from "./components/ProductFinder";
+// import RudrakshaGuide from "./components/RudrakshaGuide";
+// import JaapCounter from "./components/JaapCounter";
+// import WhyChooseUs from "./components/WhyChooseUs";
+// import About from "./components/About";
 import Footer from "./components/Footer";
 import Shop from "./components/Shop";
 import CartDrawer from "./components/CartDrawer";
@@ -139,35 +139,44 @@ function App() {
           />
         ) : (
           <>
-            <Hero />
+            <Hero onOpenShopCategory={handleOpenShopCategory} />
 
-            <Categories
+            {/* <Categories
               onSelectCategory={setSelectedCategory}
               onOpenShopCategory={handleOpenShopCategory}
-            />
+            /> */}
 
-            <BestSelling
+            {/* <BestSelling  
               selectedCategory={selectedCategory}
               onSelectCategory={setSelectedCategory}
               onOpenShop={() => handleNavigate("shop")}
               wishlistIds={wishlistIds}
               onToggleWishlist={handleToggleWishlist}
               onAddToCart={handleAddToCart}
-            />
+            /> */}
 
-            <ProductFinder
+            <Shop
+            key={shopKey}
+            initialCategory={shopInitialCategory}
+            onGoHome={() => handleNavigate("home")}
+            wishlistIds={wishlistIds}
+            onToggleWishlist={handleToggleWishlist}
+            onAddToCart={handleAddToCart}
+          />
+
+            {/* <ProductFinder
               wishlistIds={wishlistIds}
               onToggleWishlist={handleToggleWishlist}
               onAddToCart={handleAddToCart}
-            />
+            /> */}
 
-            <RudrakshaGuide />
+            {/* <RudrakshaGuide /> */}
 
-            <JaapCounter />
+            {/* <JaapCounter /> */}
 
-            <WhyChooseUs />
+            {/* <WhyChooseUs /> */}
 
-            <About />
+            {/* <About /> */}
           </>
         )}
       </main>

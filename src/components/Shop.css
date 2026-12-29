@@ -60,7 +60,7 @@
 }
 
 .shop-header p {
-  max-width: 640px;
+  max-width: 650px;
   color: #6b5b50;
   font-size: 15.5px;
   line-height: 1.65;
@@ -95,6 +95,102 @@
 
 .sidebar-backdrop {
   display: none;
+}
+
+/* Honest Rudraksha "Divine Treasures Awaited" Card */
+
+.rudraksha-coming-card {
+  background-color: #fffaf2;
+  border: 1px solid #eadfcf;
+  border-radius: 16px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  box-shadow: 0 8px 24px rgba(66, 30, 32, 0.06);
+}
+
+.rudraksha-coming-image {
+  background-color: #421e20;
+  min-height: 300px;
+}
+
+.rudraksha-coming-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rudraksha-coming-body {
+  padding: 38px 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.rudraksha-coming-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #b17a25;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.rudraksha-coming-body h2 {
+  font-size: 30px;
+  color: #421e20;
+  margin-bottom: 12px;
+}
+
+.rudraksha-coming-body p {
+  color: #5d4d43;
+  font-size: 15px;
+  line-height: 1.7;
+  margin-bottom: 12px;
+}
+
+.rudraksha-coming-sub {
+  font-size: 13px !important;
+  color: #7c6b5e !important;
+  margin-bottom: 24px !important;
+}
+
+.rudraksha-coming-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.rudraksha-primary-btn {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 8px;
+  background-color: #6f1d24;
+  color: #fffaf2;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.rudraksha-primary-btn:hover {
+  background-color: #421e20;
+}
+
+.rudraksha-external-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #6f1d24;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid #c17a24;
+  padding-bottom: 2px;
 }
 
 /* Product Details Modal */
@@ -142,14 +238,20 @@
 }
 
 .details-modal-image {
-  background-color: #eadfcf;
+  background-color: #ffffff;
+  border-right: 1px solid #f0e6d8;
+  padding: 28px;
   min-height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .details-modal-image img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  max-height: 320px;
+  object-fit: contain;
 }
 
 .details-modal-body {
@@ -192,34 +294,36 @@
   color: #95877c;
 }
 
-.details-stock-tag {
+.details-tax-pill {
   font-size: 11.5px;
   font-weight: 700;
   padding: 4px 10px;
   border-radius: 999px;
-}
-
-.details-stock-tag.in-stock {
-  background-color: #eaf4ec;
-  color: #2f6b3d;
-}
-
-.details-stock-tag.out-stock {
-  background-color: #f4ecea;
-  color: #7c4b47;
+  background-color: #f8f1e5;
+  border: 1px solid #e6d7c3;
+  color: #6b5b50;
 }
 
 .details-modal-text {
   font-size: 14.5px;
   line-height: 1.7;
   color: #55453b;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
-.details-modal-note {
-  font-size: 12px;
-  color: #8a796b;
+.details-source-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #6f1d24;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
   margin-bottom: 24px;
+}
+
+.details-source-link:hover {
+  text-decoration: underline;
 }
 
 .details-modal-actions {
@@ -244,13 +348,8 @@
   cursor: pointer;
 }
 
-.details-add-btn:hover:not(:disabled) {
+.details-add-btn:hover {
   background-color: #421e20;
-}
-
-.details-add-btn:disabled {
-  background-color: #c9beb5;
-  cursor: not-allowed;
 }
 
 .details-wish-btn {
@@ -281,6 +380,10 @@
     padding: 28px 5% 68px;
   }
 
+  .rudraksha-coming-card {
+    grid-template-columns: 1fr;
+  }
+
   .sidebar-backdrop {
     display: block;
     position: fixed;
@@ -303,6 +406,14 @@
     padding: 22px 20px 60px;
   }
 
+  .rudraksha-coming-body {
+    padding: 24px 20px;
+  }
+
+  .rudraksha-coming-body h2 {
+    font-size: 24px;
+  }
+
   .details-modal-card {
     grid-template-columns: 1fr;
     max-height: 90vh;
@@ -310,8 +421,10 @@
   }
 
   .details-modal-image {
-    min-height: 220px;
-    max-height: 240px;
+    border-right: none;
+    border-bottom: 1px solid #f0e6d8;
+    min-height: 210px;
+    max-height: 230px;
   }
 
   .details-modal-body {

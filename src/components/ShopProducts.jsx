@@ -76,37 +76,42 @@ function ShopProducts({
       </div>
 
       {/* Product Grid or Empty State */}
-      {products.length === 0 ? (
-        <div className="shop-empty-state">
-          <h3>No matching products found</h3>
-          <p>
-            Try adjusting your category, price range, product type, or search
-            text.
-          </p>
-          {hasActiveFilters && (
-            <button
-              type="button"
-              className="shop-empty-reset-btn"
-              onClick={onClearAll}
-            >
-              Clear All Filters
-            </button>
-          )}
-        </div>
-      ) : (
-        <div className="shop-products-grid">
-          {products.map((product) => (
-            <ProductCard
-              key={product.id}
-              product={product}
-              isWishlisted={wishlistIds.includes(product.id)}
-              onToggleWishlist={onToggleWishlist}
-              onAddToCart={onAddToCart}
-              onViewDetails={onViewDetails}
-            />
-          ))}
-        </div>
+      
+{/* Product Grid or Empty State */}
+<div className="shop-products-scroll">
+  {products.length === 0 ? (
+    <div className="shop-empty-state">
+      <h3>No matching products found</h3>
+      <p>
+        Try adjusting your category, price range, product type, or search
+        text.
+      </p>
+      {hasActiveFilters && (
+        <button
+          type="button"
+          className="shop-empty-reset-btn"
+          onClick={onClearAll}
+        >
+          Clear All Filters
+        </button>
       )}
+    </div>
+  ) : (
+    <div className="shop-products-grid">
+      {products.map((product) => (
+        <ProductCard
+          key={product.id}
+          product={product}
+          isWishlisted={wishlistIds.includes(product.id)}
+          onToggleWishlist={onToggleWishlist}
+          onAddToCart={onAddToCart}
+          onViewDetails={onViewDetails}
+        />
+      ))}
+    </div>
+  )}
+</div>
+
     </div>
   );
 }

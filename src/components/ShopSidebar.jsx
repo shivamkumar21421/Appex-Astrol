@@ -3,10 +3,10 @@ import "./ShopSidebar.css";
 
 const priceRangeOptions = [
   { value: "all", label: "All Prices" },
-  { value: "under-500", label: "Under ₹500" },
-  { value: "500-1000", label: "₹500 – ₹1,000" },
-  { value: "1000-2500", label: "₹1,000 – ₹2,500" },
-  { value: "above-2500", label: "Above ₹2,500" },
+  { value: "under-2500", label: "Under ₹2,500" },
+  { value: "2500-5000", label: "₹2,500 – ₹5,000" },
+  { value: "5000-10000", label: "₹5,000 – ₹10,000" },
+  { value: "above-10000", label: "Above ₹10,000" },
 ];
 
 function ShopSidebar({
@@ -19,8 +19,6 @@ function ShopSidebar({
   onPriceRangeChange,
   selectedTypes,
   onToggleType,
-  inStockOnly,
-  onInStockChange,
   onClearAll,
   hasActiveFilters,
   mobileOpen,
@@ -28,9 +26,10 @@ function ShopSidebar({
 }) {
   const categoryList = ["All Products", ...categories.map((cat) => cat.name)];
 
-  function getCategoryCount(categoryName) {
+  function getCategoryLabel(categoryName) {
     if (categoryName === "All Products") return products.length;
-    return products.filter((item) => item.category === categoryName).length;
+    const count = products.filter((item) => item.category === categoryName).length;
+    return count === 0 ? "Soon" : count;
   }
 
   return (
@@ -51,11 +50,9 @@ function ShopSidebar({
         </button>
       </div>
 
-      {/* Categories */}
+      {/* Categories: Only Rudraksha & Gems */}
       <div className="sidebar-block">
-        <div className="sidebar-block-head">
-          <h4>Categories</h4>
-        </div>
+        <h4>Categories</h4>
 
         <ul className="sidebar-category-list">
           {categoryList.map((categoryName) => {
@@ -69,7 +66,7 @@ function ShopSidebar({
                 >
                   <span>{categoryName}</span>
                   <span className="sidebar-count">
-                    {getCategoryCount(categoryName)}
+                    {getCategoryLabel(categoryName)}
                   </span>
                 </button>
               </li>
@@ -112,19 +109,6 @@ function ShopSidebar({
             </label>
           ))}
         </div>
-      </div>
-
-      {/* Availability */}
-      <div className="sidebar-block">
-        <h4>Availability</h4>
-        <label className="sidebar-option">
-          <input
-            type="checkbox"
-            checked={inStockOnly}
-            onChange={(e) => onInStockChange(e.target.checked)}
-          />
-          <span>In Stock Only</span>
-        </label>
       </div>
 
       {/* Clear All Filters */}

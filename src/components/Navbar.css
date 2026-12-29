@@ -2,7 +2,8 @@
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: rgba(255, 250, 242, 0.96);
+  background-color: rgba(255, 250, 242, 0.97);
+  border-top: 3px solid #6f1d24;
   border-bottom: 1px solid #eadfcf;
   backdrop-filter: blur(8px);
   transition: box-shadow 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
@@ -12,13 +13,14 @@
 .navbar-wrapper.scrolled {
   background-color: #fffaf2;
   border-bottom-color: #e2d2bc;
-  box-shadow: 0 6px 20px rgba(66, 30, 32, 0.08);
+  box-shadow: 0 6px 22px rgba(66, 30, 32, 0.08);
 }
 
 .navbar {
   max-width: 1320px;
+  min-height: 70px;
   margin: 0 auto;
-  padding: 13px 6%;
+  padding: 10px 6%;
   display: flex;
   align-items: center;
   justify-content: space-between;

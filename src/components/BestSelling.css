@@ -1,5 +1,5 @@
 .bestselling-section {
-  padding: 96px 6%;
+  padding: 76px 6%;
   background-color: #f8f1e5;
 }
 
@@ -10,24 +10,24 @@
 
 .bestselling-heading {
   text-align: center;
-  max-width: 660px;
-  margin: 0 auto 28px;
+  max-width: 640px;
+  margin: 0 auto 26px;
 }
 
 .bestselling-subtitle {
   color: #b17a25;
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 2.4px;
-  margin-bottom: 12px;
+  letter-spacing: 2.2px;
+  margin-bottom: 10px;
 }
 
 .bestselling-heading h2 {
   color: #421e20;
-  font-size: 40px;
+  font-size: 36px;
   line-height: 1.2;
   letter-spacing: -0.3px;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .bestselling-heading h2 span {
@@ -36,15 +36,15 @@
 
 .bestselling-description {
   color: #6b5b50;
-  font-size: 15.5px;
-  line-height: 1.7;
+  font-size: 15px;
+  line-height: 1.65;
 }
 
 /* Search Input */
 
 .products-search-wrap {
-  max-width: 540px;
-  margin: 0 auto 24px;
+  max-width: 520px;
+  margin: 0 auto 30px;
 }
 
 .products-search-box {
@@ -54,7 +54,7 @@
   background-color: #fffaf2;
   border: 1px solid #dac6ab;
   border-radius: 999px;
-  padding: 12px 18px;
+  padding: 11px 18px;
   box-shadow: 0 4px 14px rgba(66, 30, 32, 0.05);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
@@ -74,7 +74,7 @@
   border: none;
   outline: none;
   background: transparent;
-  font-size: 14.5px;
+  font-size: 14px;
   color: #33251e;
 }
 
@@ -94,56 +94,18 @@
   justify-content: center;
   cursor: pointer;
   flex-shrink: 0;
-  transition: background-color 0.2s ease;
-}
-
-.products-search-clear:hover {
-  background-color: #e4d2b7;
-}
-
-/* Filter Bar */
-
-.filter-bar {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-  margin-bottom: 24px;
-}
-
-.filter-pill {
-  padding: 9px 18px;
-  border-radius: 999px;
-  border: 1px solid #dccab2;
-  background-color: #fffaf2;
-  color: #5c493e;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-}
-
-.filter-pill:hover {
-  border-color: #c17a24;
-  color: #6f1d24;
-}
-
-.filter-pill.active {
-  background-color: #6f1d24;
-  border-color: #6f1d24;
-  color: #fffaf2;
 }
 
 .results-summary {
   text-align: center;
   font-size: 13.5px;
   color: #76675c;
-  margin-bottom: 24px;
+  margin-bottom: 22px;
 }
 
 .no-products {
   text-align: center;
-  padding: 52px 24px;
+  padding: 48px 24px;
   background-color: #fffaf2;
   border: 1px dashed #dac6ab;
   border-radius: 14px;
@@ -151,7 +113,18 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
+}
+
+.reset-search-btn {
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: none;
+  background-color: #6f1d24;
+  color: #fffaf2;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
 }
 
 /* Products Grid */
@@ -179,42 +152,30 @@
   box-shadow: 0 14px 28px rgba(66, 30, 32, 0.1);
 }
 
-/* Product Image */
+/* Clean White Studio Frame for Real Gemstone Photos */
 
 .product-image {
   position: relative;
   width: 100%;
   aspect-ratio: 4 / 3;
+  padding: 18px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #f0e6d8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   overflow: hidden;
-  background-color: #eadfcf;
 }
 
 .product-image img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  transition: transform 0.45s ease;
+  object-fit: contain;
+  transition: transform 0.4s ease;
 }
 
 .product-card:hover .product-image img {
-  transform: scale(1.06);
-}
-
-/* Bestseller Label */
-
-.bestseller-badge {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  background-color: #6f1d24;
-  color: #fffaf2;
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  padding: 5px 11px;
-  border-radius: 999px;
-  box-shadow: 0 3px 10px rgba(66, 30, 32, 0.2);
+  transform: scale(1.07);
 }
 
 /* Wishlist Button */
@@ -227,19 +188,19 @@
   height: 36px;
   border-radius: 50%;
   border: 1px solid #eadfcf;
-  background-color: rgba(255, 250, 242, 0.94);
+  background-color: #fffaf2;
   color: #6f1d24;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .wishlist-btn:hover {
   transform: scale(1.08);
-  background-color: #ffffff;
   border-color: #c17a24;
+  background-color: #ffffff;
 }
 
 .wishlist-btn.saved {
@@ -250,16 +211,16 @@
 /* Product Details */
 
 .product-details {
-  padding: 20px;
+  padding: 18px;
   display: flex;
   flex-direction: column;
   flex: 1;
 }
 
 .product-category {
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 700;
-  letter-spacing: 0.9px;
+  letter-spacing: 0.8px;
   text-transform: uppercase;
   color: #b17a25;
   margin-bottom: 6px;
@@ -267,16 +228,21 @@
 
 .product-details h3 {
   color: #421e20;
-  font-size: 17px;
+  font-size: 16.5px;
   line-height: 1.35;
-  margin-bottom: 8px;
+  margin-bottom: 7px;
 }
 
 .product-short-desc {
   color: #76675c;
-  font-size: 13.5px;
-  line-height: 1.55;
-  margin-bottom: 16px;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+
+.product-price-wrap {
+  margin-top: auto;
+  margin-bottom: 15px;
 }
 
 .product-price {
@@ -284,13 +250,12 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: auto;
-  margin-bottom: 16px;
+  margin-bottom: 3px;
 }
 
 .current-price {
   color: #6f1d24;
-  font-size: 20px;
+  font-size: 19px;
   font-weight: 700;
 }
 
@@ -304,15 +269,21 @@
   font-weight: 700;
   color: #2f6b3d;
   background-color: #eaf4ec;
-  padding: 3px 8px;
+  padding: 2px 8px;
   border-radius: 999px;
+}
+
+.product-tax-note {
+  display: block;
+  font-size: 11.5px;
+  color: #8a796b;
 }
 
 /* Add to Cart Button */
 
 .add-cart-btn {
   width: 100%;
-  padding: 12px 14px;
+  padding: 11px 14px;
   border: 1px solid #6f1d24;
   background-color: #6f1d24;
   color: #fffaf2;
@@ -324,7 +295,7 @@
   border-radius: 8px;
   font-size: 14px;
   font-weight: 600;
-  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.15s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .add-cart-btn:hover {
@@ -339,7 +310,7 @@
 
 .bestselling-footer-cta {
   text-align: center;
-  margin-top: 40px;
+  margin-top: 38px;
 }
 
 .view-store-btn {
@@ -363,13 +334,9 @@
   transform: translateY(-2px);
 }
 
-/* Responsive Design */
+/* Responsive */
 
 @media (max-width: 1120px) {
-  .bestselling-section {
-    padding: 80px 5%;
-  }
-
   .products-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 20px;
@@ -378,28 +345,15 @@
 
 @media (max-width: 580px) {
   .bestselling-section {
-    padding: 64px 20px;
+    padding: 58px 20px;
   }
 
   .bestselling-heading h2 {
-    font-size: 30px;
-  }
-
-  .products-search-box {
-    padding: 10px 15px;
+    font-size: 29px;
   }
 
   .products-grid {
     grid-template-columns: 1fr;
     gap: 18px;
-  }
-
-  .filter-bar {
-    gap: 8px;
-  }
-
-  .filter-pill {
-    font-size: 12px;
-    padding: 7px 14px;
   }
 }

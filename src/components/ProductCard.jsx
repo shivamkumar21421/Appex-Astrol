@@ -16,8 +16,11 @@ function ProductCard({
     ? Math.round(((product.oldPrice - product.price) / product.oldPrice) * 100)
     : null;
 
+  function formatINR(amount) {
+    return `₹${amount.toLocaleString("en-IN")}`;
+  }
+
   function handleAddClick() {
-    if (!product.inStock) return;
     onAddToCart(product);
     setJustAdded(true);
 
@@ -27,22 +30,13 @@ function ProductCard({
   }
 
   return (
-    <article
-      className={`shop-product-card ${!product.inStock ? "out-of-stock" : ""}`}
-    >
+    <article className="shop-product-card">
       <div className="shop-product-image">
         <img src={product.image} alt={product.name} loading="lazy" />
 
-        {/* Product Labels */}
-        <div className="shop-badges">
-          {!product.inStock ? (
-            <span className="shop-badge muted">Out of Stock</span>
-          ) : product.isBestseller ? (
-            <span className="shop-badge bestseller">Bestseller</span>
-          ) : product.isNewArrival ? (
-            <span className="shop-badge new">New Arrival</span>
-          ) : null}
-        </div>
+        {discountPercent && (
+          <span className="shop-discount-badge">{discountPercent}% OFF</span>
+        )}
 
         {/* Wishlist Heart */}
         <button
@@ -68,15 +62,21 @@ function ProductCard({
 
         <h3>{product.name}</h3>
 
-        <p className="shop-product-desc">{product.description}</p>
+        {product.description && (
+          <p className="shop-product-desc">{product.description}</p>
+        )}
 
-        <div className="shop-product-price">
-          <strong className="shop-current-price">₹{product.price}</strong>
-          {hasDiscount && (
-            <del className="shop-old-price">₹{product.oldPrice}</del>
-          )}
-          {discountPercent && (
-            <span className="shop-discount">{discountPercent}% off</span>
+        <div className="shop-price-wrap">
+          <div className="shop-product-price">
+            <strong className="shop-current-price">
+              {formatINR(product.price)}
+            </strong>
+            {hasDiscount && (
+              <del className="shop-old-price">{formatINR(product.oldPrice)}</del>
+            )}
+          </div>
+          {product.taxNote && (
+            <span className="shop-tax-note">{product.taxNote}</span>
           )}
         </div>
 
@@ -85,11 +85,8 @@ function ProductCard({
             type="button"
             className={`shop-add-btn ${justAdded ? "added" : ""}`}
             onClick={handleAddClick}
-            disabled={!product.inStock}
           >
-            {!product.inStock ? (
-              "Unavailable"
-            ) : justAdded ? (
+            {justAdded ? (
               <>
                 <Check size={16} />
                 Added

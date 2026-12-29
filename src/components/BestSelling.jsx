@@ -1,34 +1,26 @@
 import { useState } from "react";
 import { ShoppingBag, Heart, Check, Search, X, ArrowRight } from "lucide-react";
-import { categories, products } from "../data/products";
+import { products } from "../data/products";
 import "./BestSelling.css";
 
 function BestSelling({
-  selectedCategory,
-  onSelectCategory,
   onOpenShop,
   wishlistIds,
   onToggleWishlist,
   onAddToCart,
 }) {
   const [searchQuery, setSearchQuery] = useState("");
-  // Briefly show "Added" feedback on the clicked product button
   const [recentlyAddedId, setRecentlyAddedId] = useState(null);
 
-  const filterTabs = ["All", ...categories.map((cat) => cat.name)];
   const trimmedQuery = searchQuery.trim().toLowerCase();
 
-  // Keep homepage Best Selling compact: show bestsellers when viewing "All" without search
-  const filteredProducts = products.filter((product) => {
-    const matchesCategory =
-      selectedCategory === "All" || product.category === selectedCategory;
-    const matchesSearch =
-      !trimmedQuery || product.name.toLowerCase().includes(trimmedQuery);
-    const isFeaturedView =
-      selectedCategory !== "All" || trimmedQuery || product.isBestseller;
-
-    return matchesCategory && matchesSearch && isFeaturedView;
-  });
+  // Show the 4 featured Gems on the homepage when not searching,
+  // or filter across all 18 real Gems products when searching by name.
+  const displayedProducts = trimmedQuery
+    ? products.filter((product) =>
+        product.name.toLowerCase().includes(trimmedQuery)
+      )
+    : products.filter((product) => product.featured);
 
   function handleAddClick(product) {
     onAddToCart(product);
@@ -41,9 +33,8 @@ function BestSelling({
     }, 1200);
   }
 
-  function handleResetFilters() {
-    setSearchQuery("");
-    onSelectCategory("All");
+  function formatINR(amount) {
+    return `₹${amount.toLocaleString("en-IN")}`;
   }
 
   function getDiscountPercent(price, oldPrice) {
@@ -55,13 +46,13 @@ function BestSelling({
     <section className="bestselling-section" id="products">
       <div className="bestselling-inner">
         <div className="bestselling-heading">
-          <p className="bestselling-subtitle">CURATED COLLECTION</p>
+          <p className="bestselling-subtitle">FROM ASTROSANATANI LIFESTYLE</p>
           <h2>
-            Best Selling <span>Products</span>
+            Featured <span>Gemstones</span>
           </h2>
           <p className="bestselling-description">
-            Simple, traditional essentials arranged clearly so you can search,
-            filter by category, save to your wishlist, or add to your bag.
+            Explore real Jyotish Ratnas from our Gems collection, with live
+            pricing and quick wishlist or cart actions.
           </p>
         </div>
 
@@ -73,7 +64,7 @@ function BestSelling({
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search products by name (e.g. Rudraksha, Mala, Diya)..."
+              placeholder="Search Gems by name (e.g. Pukhraj, Neelam, Ruby, Moti)..."
               aria-label="Search products by name"
             />
             {searchQuery && (
@@ -89,47 +80,28 @@ function BestSelling({
           </div>
         </div>
 
-        {/* Category Filter Pills */}
-        <div className="filter-bar" role="tablist" aria-label="Filter products">
-          {filterTabs.map((tab) => (
-            <button
-              type="button"
-              key={tab}
-              role="tab"
-              aria-selected={selectedCategory === tab}
-              className={`filter-pill ${selectedCategory === tab ? "active" : ""}`}
-              onClick={() => onSelectCategory(tab)}
-            >
-              {tab}
-            </button>
-          ))}
-        </div>
+        {trimmedQuery && displayedProducts.length > 0 && (
+          <p className="results-summary">
+            Showing {displayedProducts.length}{" "}
+            {displayedProducts.length === 1 ? "result" : "results"} for &ldquo;
+            {searchQuery.trim()}&rdquo;
+          </p>
+        )}
 
-        {/* Active Result Count */}
-        {(trimmedQuery || selectedCategory !== "All") &&
-          filteredProducts.length > 0 && (
-            <p className="results-summary">
-              Showing {filteredProducts.length}{" "}
-              {filteredProducts.length === 1 ? "product" : "products"}
-              {selectedCategory !== "All" ? ` in ${selectedCategory}` : ""}
-              {trimmedQuery ? ` for "${searchQuery.trim()}"` : ""}
-            </p>
-          )}
-
-        {filteredProducts.length === 0 ? (
+        {displayedProducts.length === 0 ? (
           <div className="no-products">
-            <p>No products found matching your search and category filter.</p>
+            <p>No Gems found matching &ldquo;{searchQuery.trim()}&rdquo;.</p>
             <button
               type="button"
-              className="filter-pill active"
-              onClick={handleResetFilters}
+              className="reset-search-btn"
+              onClick={() => setSearchQuery("")}
             >
-              Reset Search &amp; Filters
+              Clear Search
             </button>
           </div>
         ) : (
           <div className="products-grid">
-            {filteredProducts.map((product) => {
+            {displayedProducts.map((product) => {
               const isWishlisted = wishlistIds.includes(product.id);
               const isAdded = recentlyAddedId === product.id;
               const discount = getDiscountPercent(
@@ -145,10 +117,6 @@ function BestSelling({
                       alt={product.name}
                       loading="lazy"
                     />
-
-                    {product.isBestseller && (
-                      <span className="bestseller-badge">Bestseller</span>
-                    )}
 
                     <button
                       type="button"
@@ -173,20 +141,33 @@ function BestSelling({
                   </div>
 
                   <div className="product-details">
-                    <span className="product-category">{product.category}</span>
+                    <span className="product-category">
+                      {product.category} • {product.productType}
+                    </span>
 
                     <h3>{product.name}</h3>
 
-                    <p className="product-short-desc">{product.description}</p>
+                    {product.description && (
+                      <p className="product-short-desc">
+                        {product.description}
+                      </p>
+                    )}
 
-                    <div className="product-price">
-                      <span className="current-price">₹{product.price}</span>
-                      {product.oldPrice && (
-                        <del className="old-price">₹{product.oldPrice}</del>
-                      )}
-                      {discount && (
-                        <span className="discount-tag">{discount}% off</span>
-                      )}
+                    <div className="product-price-wrap">
+                      <div className="product-price">
+                        <span className="current-price">
+                          {formatINR(product.price)}
+                        </span>
+                        {product.oldPrice && (
+                          <del className="old-price">
+                            {formatINR(product.oldPrice)}
+                          </del>
+                        )}
+                        {discount && (
+                          <span className="discount-tag">{discount}% off</span>
+                        )}
+                      </div>
+                      <span className="product-tax-note">{product.taxNote}</span>
                     </div>
 
                     <button
@@ -220,7 +201,7 @@ function BestSelling({
               className="view-store-btn"
               onClick={onOpenShop}
             >
-              View All {products.length} Products in Store
+              View All {products.length} Gems in Store
               <ArrowRight size={17} />
             </button>
           </div>

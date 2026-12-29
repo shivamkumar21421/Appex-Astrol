@@ -1,61 +1,64 @@
 import { ArrowRight, Sparkles } from "lucide-react";
+import heroBg from "../assets/hero-bg.jpg";
 import "./Hero.css";
 
-function Hero() {
+function Hero({ onOpenShopCategory }) {
+  function handleCategoryNavigate(e, categoryName) {
+    if (!onOpenShopCategory) return;
+    e.preventDefault();
+    onOpenShopCategory(categoryName);
+  }
+
   return (
-    <section className="hero" id="home">
-      {/* Subtle dark warm overlay for crisp text readability */}
+    <section
+      className="hero"
+      id="home"
+      style={{
+        backgroundColor: "#421e20",
+        backgroundImage: `url(${heroBg})`,
+        backgroundSize: "auto 100%",
+        backgroundPosition: "right bottom",
+        backgroundRepeat: "no-repeat",
+      }}>
+      {/* Subtle left-side gradient overlay so headline text stays crisp */}
       <div className="hero-overlay" aria-hidden="true" />
 
       <div className="hero-inner">
-        {/* Left Content */}
         <div className="hero-content">
           <p className="hero-tagline">
-            <Sparkles size={16} />
-            Discover The Spiritual Side Of Life
+            <Sparkles size={15} />
+            AstroSanatani Lifestyle
           </p>
 
           <h1>
-            Bring Home The
-            <span>Divine Energy</span>
+            Sacred <span>Rudraksha &amp; Gems</span>
           </h1>
 
           <p className="hero-description">
-            Explore sacred Rudraksha, spiritual essentials, and traditional
-            products that connect you with the beauty of Sanatan Dharma.
+            Explore AstroSanatani&apos;s curated collection of natural Jyotish
+            Ratnas and traditional Rudraksha—rooted in timeless Sanatan culture.
           </p>
 
           <div className="hero-buttons">
-            <a href="#products" className="hero-btn">
-              Explore Collection
+            <a
+              href="#store"
+              className="hero-btn"
+              onClick={(e) => handleCategoryNavigate(e, "Gems")}>
+              Shop Gems
               <ArrowRight size={18} />
             </a>
 
-            <a href="#about" className="hero-link">
-              Discover Our Story
+            <a
+              href="#store"
+              className="hero-link"
+              onClick={(e) => handleCategoryNavigate(e, "Rudraksha")}>
+              Explore Rudraksha
             </a>
           </div>
 
-          <div className="hero-bottom-text">
-            Rooted in Tradition. Made for Your Journey.
-          </div>
-        </div>
-
-        {/* Right Visual Emblem */}
-        <div className="hero-visual">
-          <div className="hero-circle">
-            <div className="hero-inner-circle">
-              <span>ॐ</span>
-            </div>
-          </div>
-
-          <div className="hero-floating-card">
-            <Sparkles size={18} />
-            <div>
-              <h4>Embrace Tradition</h4>
-              <p>Celebrate Sanatan Culture</p>
-            </div>
-          </div>
+          <p className="hero-bottom-text">
+            Rooted in Tradition. Curated for Your Journey.
+          </p>
         </div>
       </div>
     </section>

@@ -1,6 +1,13 @@
 import { useState } from "react";
-import { X, ShoppingBag, Heart, ChevronRight } from "lucide-react";
-import { categories, products } from "../data/products";
+import {
+  X,
+  ShoppingBag,
+  Heart,
+  ChevronRight,
+  ExternalLink,
+  Sparkles,
+} from "lucide-react";
+import { categories, products, rudrakshaStatus } from "../data/products";
 import ShopSidebar from "./ShopSidebar";
 import ShopProducts from "./ShopProducts";
 import "./Shop.css";
@@ -17,16 +24,17 @@ function Shop({
   );
   const [priceRange, setPriceRange] = useState("all");
   const [selectedTypes, setSelectedTypes] = useState([]);
-  const [inStockOnly, setInStockOnly] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [sortBy, setSortBy] = useState("featured");
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [activeProduct, setActiveProduct] = useState(null);
 
-  // Build unique product type list directly from the central products array
   const productTypes = [...new Set(products.map((item) => item.productType))];
 
-  // Toggle product type checkbox on/off
+  function formatINR(amount) {
+    return `₹${amount.toLocaleString("en-IN")}`;
+  }
+
   function handleToggleType(type) {
     setSelectedTypes((prev) =>
       prev.includes(type) ? prev.filter((t) => t !== type) : [...prev, type]
@@ -37,7 +45,6 @@ function Shop({
     setSelectedCategory("All Products");
     setPriceRange("all");
     setSelectedTypes([]);
-    setInStockOnly(false);
     setSearchQuery("");
   }
 
@@ -45,7 +52,6 @@ function Shop({
     selectedCategory !== "All Products" ||
     priceRange !== "all" ||
     selectedTypes.length > 0 ||
-    inStockOnly ||
     searchQuery.trim() !== "";
 
   // 1. Filter products using basic JavaScript filter()
@@ -55,15 +61,13 @@ function Shop({
 
     const matchesPrice =
       priceRange === "all" ||
-      (priceRange === "under-500" && item.price < 500) ||
-      (priceRange === "500-1000" && item.price >= 500 && item.price <= 1000) ||
-      (priceRange === "1000-2500" && item.price > 1000 && item.price <= 2500) ||
-      (priceRange === "above-2500" && item.price > 2500);
+      (priceRange === "under-2500" && item.price < 2500) ||
+      (priceRange === "2500-5000" && item.price >= 2500 && item.price <= 5000) ||
+      (priceRange === "5000-10000" && item.price > 5000 && item.price <= 10000) ||
+      (priceRange === "above-10000" && item.price > 10000);
 
     const matchesType =
       selectedTypes.length === 0 || selectedTypes.includes(item.productType);
-
-    const matchesAvailability = !inStockOnly || item.inStock;
 
     const query = searchQuery.trim().toLowerCase();
     const matchesSearch =
@@ -71,13 +75,7 @@ function Shop({
       item.name.toLowerCase().includes(query) ||
       item.category.toLowerCase().includes(query);
 
-    return (
-      matchesCategory &&
-      matchesPrice &&
-      matchesType &&
-      matchesAvailability &&
-      matchesSearch
-    );
+    return matchesCategory && matchesPrice && matchesType && matchesSearch;
   });
 
   // 2. Sort a copy of the filtered array using basic JavaScript sort()
@@ -85,8 +83,7 @@ function Shop({
     if (sortBy === "price-low") return a.price - b.price;
     if (sortBy === "price-high") return b.price - a.price;
     if (sortBy === "name-az") return a.name.localeCompare(b.name);
-    // Default "featured": keep bestsellers first, then original order
-    return Number(b.isBestseller) - Number(a.isBestseller);
+    return Number(b.featured) - Number(a.featured);
   });
 
   return (
@@ -94,27 +91,34 @@ function Shop({
       {/* Store Header */}
       <div className="shop-header">
         <div className="shop-header-inner">
-          <nav className="shop-breadcrumb" aria-label="Breadcrumb">
+          {/* <nav className="shop-breadcrumb" aria-label="Breadcrumb">
             <button type="button" onClick={onGoHome}>
               Home
             </button>
             <ChevronRight size={14} />
             <span>Shop</span>
-          </nav>
+            {selectedCategory !== "All Products" && (
+              <>
+                <ChevronRight size={14} />
+                <span>{selectedCategory}</span>
+              </>
+            )}
+          </nav> */}
 
           <div className="shop-header-row">
             <div>
               <h1>
-                Shop <span>Spiritual Essentials</span>
+                Shop <span>Rudraksha &amp; Gems</span>
               </h1>
               <p>
-                Browse our complete frontend demo collection of Rudraksha,
-                sacred malas, natural stones, yantras, and daily puja items.
+                Actual product catalogue imported from AstroSanatani Lifestyle—
+                browse natural Jyotish Ratnas and check updates on our upcoming
+                Rudraksha collection.
               </p>
             </div>
 
             <div className="shop-total-pill">
-              <strong>{products.length}</strong> Products
+              <strong>{products.length}</strong> Live Gems
             </div>
           </div>
         </div>
@@ -139,29 +143,71 @@ function Shop({
           onPriceRangeChange={setPriceRange}
           selectedTypes={selectedTypes}
           onToggleType={handleToggleType}
-          inStockOnly={inStockOnly}
-          onInStockChange={setInStockOnly}
           onClearAll={handleClearAll}
           hasActiveFilters={hasActiveFilters}
           mobileOpen={mobileFiltersOpen}
           onCloseMobile={() => setMobileFiltersOpen(false)}
         />
 
-        <ShopProducts
-          products={sortedProducts}
-          totalCatalogCount={products.length}
-          sortBy={sortBy}
-          onSortChange={setSortBy}
-          searchQuery={searchQuery}
-          onSearchChange={setSearchQuery}
-          onOpenMobileFilters={() => setMobileFiltersOpen(true)}
-          onClearAll={handleClearAll}
-          hasActiveFilters={hasActiveFilters}
-          wishlistIds={wishlistIds}
-          onToggleWishlist={onToggleWishlist}
-          onAddToCart={onAddToCart}
-          onViewDetails={setActiveProduct}
-        />
+        {selectedCategory === "Rudraksha" ? (
+          <div className="rudraksha-coming-card">
+            <div className="rudraksha-coming-image">
+              <img
+                src={rudrakshaStatus.showcaseImage}
+                alt={rudrakshaStatus.showcaseTitle}
+              />
+            </div>
+
+            <div className="rudraksha-coming-body">
+              <span className="rudraksha-coming-tag">
+                <Sparkles size={14} />
+                Rudraksha Collection
+              </span>
+              <h2>{rudrakshaStatus.title}</h2>
+              <p>{rudrakshaStatus.message}</p>
+              <p className="rudraksha-coming-sub">
+                Showcase item on homepage:{" "}
+                <strong>{rudrakshaStatus.showcaseTitle}</strong> (no active
+                online price is listed on the live Rudraksha collection page
+                yet).
+              </p>
+
+              <div className="rudraksha-coming-actions">
+                <button
+                  type="button"
+                  className="rudraksha-primary-btn"
+                  onClick={() => setSelectedCategory("Gems")}
+                >
+                  Explore {products.length} Live Gems
+                </button>
+                <a
+                  href={rudrakshaStatus.sourceUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="rudraksha-external-link"
+                >
+                  View Official Page <ExternalLink size={15} />
+                </a>
+              </div>
+            </div>
+          </div>
+        ) : (
+          <ShopProducts
+            products={sortedProducts}
+            totalCatalogCount={products.length}
+            sortBy={sortBy}
+            onSortChange={setSortBy}
+            searchQuery={searchQuery}
+            onSearchChange={setSearchQuery}
+            onOpenMobileFilters={() => setMobileFiltersOpen(true)}
+            onClearAll={handleClearAll}
+            hasActiveFilters={hasActiveFilters}
+            wishlistIds={wishlistIds}
+            onToggleWishlist={onToggleWishlist}
+            onAddToCart={onAddToCart}
+            onViewDetails={setActiveProduct}
+          />
+        )}
       </div>
 
       {/* Product Details Modal */}
@@ -197,39 +243,47 @@ function Shop({
               <h2>{activeProduct.name}</h2>
 
               <div className="details-modal-price">
-                <strong>₹{activeProduct.price}</strong>
+                <strong>{formatINR(activeProduct.price)}</strong>
                 {activeProduct.oldPrice &&
                   activeProduct.oldPrice > activeProduct.price && (
-                    <del>₹{activeProduct.oldPrice}</del>
+                    <del>{formatINR(activeProduct.oldPrice)}</del>
                   )}
-                <span
-                  className={`details-stock-tag ${
-                    activeProduct.inStock ? "in-stock" : "out-stock"
-                  }`}
-                >
-                  {activeProduct.inStock ? "In Stock (Demo)" : "Out of Stock (Demo)"}
-                </span>
+                <span className="details-tax-pill">{activeProduct.taxNote}</span>
               </div>
 
-              <p className="details-modal-text">{activeProduct.details}</p>
+              {activeProduct.description ? (
+                <p className="details-modal-text">
+                  {activeProduct.description}
+                </p>
+              ) : (
+                <p className="details-modal-text">
+                  No additional description is listed on the source product card
+                  for this item.
+                </p>
+              )}
 
-              <p className="details-modal-note">
-                Frontend demo item — prices and availability are illustrative
-                sample data only.
-              </p>
+              {activeProduct.sourceUrl && (
+                <a
+                  href={activeProduct.sourceUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="details-source-link"
+                >
+                  View on AstroSanatani Lifestyle <ExternalLink size={14} />
+                </a>
+              )}
 
               <div className="details-modal-actions">
                 <button
                   type="button"
                   className="details-add-btn"
-                  disabled={!activeProduct.inStock}
                   onClick={() => {
                     onAddToCart(activeProduct);
                     setActiveProduct(null);
                   }}
                 >
                   <ShoppingBag size={17} />
-                  {activeProduct.inStock ? "Add to Cart" : "Unavailable"}
+                  Add to Cart
                 </button>
 
                 <button

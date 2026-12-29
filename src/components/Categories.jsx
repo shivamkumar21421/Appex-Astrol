@@ -3,9 +3,10 @@ import { categories, products } from "../data/products";
 import "./Categories.css";
 
 function Categories({ onSelectCategory, onOpenShopCategory }) {
-  // Count how many sample products belong to each category
-  function getItemCount(categoryName) {
-    return products.filter((item) => item.category === categoryName).length;
+  function getCountLabel(categoryName) {
+    const count = products.filter((item) => item.category === categoryName).length;
+    if (count === 0) return "Coming Soon";
+    return `${count} ${count === 1 ? "Product" : "Products"}`;
   }
 
   function handleCategoryClick(categoryName) {
@@ -27,54 +28,52 @@ function Categories({ onSelectCategory, onOpenShopCategory }) {
   return (
     <section className="categories-section" id="shop">
       <div className="categories-heading">
-        <p className="categories-subtitle">EXPLORE OUR COLLECTION</p>
+        <p className="categories-subtitle">OUR COLLECTIONS</p>
 
         <h2>
-          Discover Your <span>Spiritual Essentials</span>
+          Explore <span>Rudraksha &amp; Gems</span>
         </h2>
 
         <p className="categories-description">
-          Explore carefully organized collections inspired by the timeless
-          traditions of Sanatan Dharma. Select a category to view items.
+          AstroSanatani specializes in two signature collections—select a
+          category below to browse in our store.
         </p>
       </div>
 
       <div className="categories-grid">
-        {categories.map((category) => {
-          const itemCount = getItemCount(category.name);
-
-          return (
-            <button
-              type="button"
-              className="category-card"
-              key={category.name}
-              onClick={() => handleCategoryClick(category.name)}
-              aria-label={`Explore ${category.name} collection`}
+        {categories.map((category) => (
+          <button
+            type="button"
+            className="category-card"
+            key={category.name}
+            onClick={() => handleCategoryClick(category.name)}
+            aria-label={`Explore ${category.name} collection`}
+          >
+            <div
+              className={`category-image-wrap ${
+                category.imageFit === "contain" ? "contain-mode" : ""
+              }`}
             >
-              <img
-                src={category.image}
-                alt={category.name}
-                loading="lazy"
-              />
+              <img src={category.image} alt={category.name} loading="lazy" />
+            </div>
 
-              <span className="category-count-badge">
-                {itemCount} {itemCount === 1 ? "Item" : "Items"}
-              </span>
+            <span className="category-count-badge">
+              {getCountLabel(category.name)}
+            </span>
 
-              <div className="category-overlay">
-                <div className="category-text">
-                  <span className="category-tagline">{category.tagline}</span>
-                  <h3>{category.name}</h3>
-                  <p>{category.description}</p>
-                </div>
-
-                <span className="category-link">
-                  Explore <ArrowUpRight size={18} />
-                </span>
+            <div className="category-overlay">
+              <div className="category-text">
+                <span className="category-tagline">{category.tagline}</span>
+                <h3>{category.name}</h3>
+                <p>{category.description}</p>
               </div>
-            </button>
-          );
-        })}
+
+              <span className="category-link">
+                Explore <ArrowUpRight size={18} />
+              </span>
+            </div>
+          </button>
+        ))}
       </div>
     </section>
   );

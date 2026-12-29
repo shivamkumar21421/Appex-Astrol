@@ -64,28 +64,23 @@ function Footer({ onNavigate }) {
             Shop Full Store
           </a>
           <a
+            href="#shop"
+            onClick={(e) => handleQuickLink(e, "home", "shop")}
+          >
+            Rudraksha &amp; Gems
+          </a>
+          <a
             href="#products"
             onClick={(e) => handleQuickLink(e, "home", "products")}
           >
-            Best Selling
+            Featured Gemstones
           </a>
           <a
-            href="#finder"
-            onClick={(e) => handleQuickLink(e, "home", "finder")}
+            href="https://www.astrosanatanilifestyle.com/"
+            target="_blank"
+            rel="noreferrer"
           >
-            Product Finder
-          </a>
-          <a
-            href="#astrology"
-            onClick={(e) => handleQuickLink(e, "home", "astrology")}
-          >
-            Rudraksha Guide
-          </a>
-          <a href="#jaap" onClick={(e) => handleQuickLink(e, "home", "jaap")}>
-            Daily Jaap Counter
-          </a>
-          <a href="#about" onClick={(e) => handleQuickLink(e, "home", "about")}>
-            About Us
+            Official Website
           </a>
         </div>
 
