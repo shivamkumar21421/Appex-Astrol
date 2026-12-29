@@ -89,20 +89,6 @@ function Shop({
       {/* Store Header */}
       <div className="shop-header">
         <div className="shop-header-inner">
-          {/* <nav className="shop-breadcrumb" aria-label="Breadcrumb">
-            <button type="button" onClick={onGoHome}>
-              Home
-            </button>
-            <ChevronRight size={14} />
-            <span>Shop</span>
-            {selectedCategory !== "All Products" && (
-              <>
-                <ChevronRight size={14} />
-                <span>{selectedCategory}</span>
-              </>
-            )}
-          </nav> */}
-
           <div className="shop-header-row">
             <div>
               <h1>

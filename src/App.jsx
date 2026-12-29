@@ -3,11 +3,6 @@ import { products } from "./data/products";
 
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
-// import ProductFinder from "./components/ProductFinder";
-// import RudrakshaGuide from "./components/RudrakshaGuide";
-// import JaapCounter from "./components/JaapCounter";
-// import WhyChooseUs from "./components/WhyChooseUs";
-// import About from "./components/About";
 import Footer from "./components/Footer";
 import Shop from "./components/Shop";
 import CartDrawer from "./components/CartDrawer";
@@ -137,20 +132,6 @@ function App() {
           <>
             <Hero onOpenShopCategory={handleOpenShopCategory} />
 
-            {/* <Categories
-              onSelectCategory={setSelectedCategory}
-              onOpenShopCategory={handleOpenShopCategory}
-            /> */}
-
-            {/* <BestSelling  
-              selectedCategory={selectedCategory}
-              onSelectCategory={setSelectedCategory}
-              onOpenShop={() => handleNavigate("shop")}
-              wishlistIds={wishlistIds}
-              onToggleWishlist={handleToggleWishlist}
-              onAddToCart={handleAddToCart}
-            /> */}
-
             <Shop
             key={shopKey}
             initialCategory={shopInitialCategory}
@@ -158,20 +139,6 @@ function App() {
             onToggleWishlist={handleToggleWishlist}
             onAddToCart={handleAddToCart}
           />
-
-            {/* <ProductFinder
-              wishlistIds={wishlistIds}
-              onToggleWishlist={handleToggleWishlist}
-              onAddToCart={handleAddToCart}
-            /> */}
-
-            {/* <RudrakshaGuide /> */}
-
-            {/* <JaapCounter /> */}
-
-            {/* <WhyChooseUs /> */}
-
-            {/* <About /> */}
           </>
         )}
       </main>

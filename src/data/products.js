@@ -23,22 +23,8 @@ import yellowSapphireImg from "../assets/products/yellow-sapphire-pukhraj.png";
 
 // Only TWO product categories on AstroSanatani
 export const categories = [
-  {
-    name: "Rudraksha",
-    tagline: "Sacred Beads Collection",
-    description:
-      "Traditional Rudraksha collection — currently being refreshed on AstroSanatani Lifestyle.",
-    image: rudrakshaShowcaseImg,
-    imageFit: "cover",
-  },
-  {
-    name: "Gems",
-    tagline: "Jyotish Ratnas",
-    description:
-      "Explore all 18 natural gemstones, bracelets, and rings from AstroSanatani.",
-    image: yellowSapphireImg,
-    imageFit: "contain",
-  },
+  { name: "Rudraksha" },
+  { name: "Gems" },
 ];
 
 // Status notice directly matching https://www.astrosanatanilifestyle.com/collection/rudraksha
@@ -305,57 +291,5 @@ export const products = [
     image: diamondImg,
     sourceUrl:
       "https://www.astrosanatanilifestyle.com/product/diamond-heera-1786093319045",
-  },
-];
-
-// Kept for RudrakshaGuide.jsx (currently commented out in App.jsx)
-export const rudrakshaTypes = [
-  {
-    mukhi: "1 Mukhi",
-    subtitle: "Single-faced seed",
-    overview:
-      "A rare variety marked by a single natural vertical line (mukhi) across its surface. Traditionally valued as a symbol of simplicity and inward focus.",
-    usage: "Usually kept on an altar or worn on a simple thread as a personal keepsake.",
-    care: "Store in a clean, dry pouch when not in use and wipe gently with a soft cloth.",
-  },
-  {
-    mukhi: "2 Mukhi",
-    subtitle: "Two-faced seed",
-    overview:
-      "Recognized by two natural lines running from top to bottom. In Indian tradition, it is commonly associated with balance and harmony.",
-    usage: "Often chosen by people who prefer a lighter, subtle bead for daily wear.",
-    care: "Keep away from soaps, perfumes, and harsh chemical sprays.",
-  },
-  {
-    mukhi: "5 Mukhi",
-    subtitle: "Five-faced (Panchamukhi)",
-    overview:
-      "The most widely known and commonly available Rudraksha variety, featuring five natural faces. Frequently strung into 108-bead malas.",
-    usage: "Ideal for beginners and commonly used for meditation, chanting, and everyday wear.",
-    care: "Condition occasionally with a drop of natural sesame or mustard oil to prevent dryness.",
-  },
-  {
-    mukhi: "6 Mukhi",
-    subtitle: "Six-faced (Shanmukhi)",
-    overview:
-      "Distinguished by six natural clefts along the bead. Traditionally linked with discipline, steady routines, and focus.",
-    usage: "Worn on a cotton thread or combined with other beads in a simple bracelet.",
-    care: "Remove before bathing or swimming to help preserve the natural surface.",
-  },
-  {
-    mukhi: "7 Mukhi",
-    subtitle: "Seven-faced (Saptamukhi)",
-    overview:
-      "Features seven natural lines around the bead. Often included in personal collections alongside traditional puja essentials.",
-    usage: "Can be worn as a pendant or placed respectfully in a quiet prayer space.",
-    care: "Avoid dropping on hard surfaces and keep it dry after wiping.",
-  },
-  {
-    mukhi: "Gauri Shankar",
-    subtitle: "Naturally joined twin bead",
-    overview:
-      "A distinctive formation where two Rudraksha seeds grow naturally joined together. In cultural tradition, it represents togetherness and unity.",
-    usage: "Commonly placed on a home altar or worn on a sturdy traditional cord.",
-    care: "Handle gently because of its joined shape; dust softly with a dry brush.",
   },
 ];
