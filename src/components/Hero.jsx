@@ -9,17 +9,30 @@ function Hero({ onOpenShopCategory }) {
     onOpenShopCategory(categoryName);
   }
 
+  function handleShopClick(e, category) {
+  e.preventDefault();
+  handleCategoryNavigate(e, category);
+
+  requestAnimationFrame(() => {
+    const store = document.getElementById("store");
+    if (!store) return;
+    window.scrollTo({
+      top: store.getBoundingClientRect().top + window.scrollY,
+      behavior: "smooth",
+    });
+  });
+}
+
+
   return (
     <section
-      className="hero"
-      id="home"
-      style={{
-        backgroundColor: "#421e20",
-        backgroundImage: `url(${heroBg})`,
-        backgroundSize: "auto 100%",
-        backgroundPosition: "right bottom",
-        backgroundRepeat: "no-repeat",
-      }}>
+  className="hero"
+  id="home"
+  style={{
+    backgroundColor: "#421e20",
+    backgroundImage: `url(${heroBg})`,
+  }}>
+
       {/* Subtle left-side gradient overlay so headline text stays crisp */}
       <div className="hero-overlay" aria-hidden="true" />
 
@@ -31,7 +44,7 @@ function Hero({ onOpenShopCategory }) {
           </p>
 
           <h1>
-            Sacred <span>Rudraksha &amp; Gems</span>
+            Sacred Rudraksha &amp; Gems
           </h1>
 
           <p className="hero-description">
@@ -43,7 +56,11 @@ function Hero({ onOpenShopCategory }) {
             <a
               href="#store"
               className="hero-btn"
-              onClick={(e) => handleCategoryNavigate(e, "Gems")}>
+              onClick={(e) => {
+  e.preventDefault();
+  onOpenShopCategory("Gems");
+}}
+>
               Shop Gems
               <ArrowRight size={18} />
             </a>
@@ -51,14 +68,14 @@ function Hero({ onOpenShopCategory }) {
             <a
               href="#store"
               className="hero-link"
-              onClick={(e) => handleCategoryNavigate(e, "Rudraksha")}>
+              onClick={(e) => onOpenShopCategory("Rudraksha")}>
               Explore Rudraksha
             </a>
           </div>
 
-          <p className="hero-bottom-text">
+          {/* <p className="hero-bottom-text">
             Rooted in Tradition. Curated for Your Journey.
-          </p>
+          </p> */}
         </div>
       </div>
     </section>

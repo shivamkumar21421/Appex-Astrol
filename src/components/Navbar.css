@@ -8,24 +8,25 @@
   top: 0;
   z-index: 1000;
   width: 100%;
-  background: rgba(255, 250, 242, 0.98);
   border-top: 3px solid #9f1f1f;
-  border-bottom: 1px solid #eadfcf;
   backdrop-filter: blur(12px);
-  transition: box-shadow 0.3s ease, background-color 0.3s ease;
+  transition: box-shadow 0.3s ease;
 }
 
 .navbar-wrapper.scrolled {
-  background: #fffaf2;
   box-shadow: 0 5px 22px rgba(66, 30, 32, 0.09);
 }
 
 /* Navbar Layout */
 
 .navbar {
+  position: relative;
+  background: #ffffff;
+  border-bottom: 1px solid #eadfcf;
   width: 100%;
-  max-width: 1440px;
-  min-height: 82px;
+  max-width: 1540px;
+  min-height: 52px;
+  max-height: 67px;
   margin: 0 auto;
   padding: 10px 6%;
   display: flex;
@@ -33,6 +34,203 @@
   justify-content: space-between;
   gap: 20px;
 }
+.navbar {
+  position: relative;
+  z-index: 2;
+  background: #ffffff;
+
+  box-shadow:
+    0 5px 12px rgba(66, 30, 32, 0.10),
+    0 2px 4px rgba(66, 30, 32, 0.05);
+}
+
+.nav-search {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(42vw, 530px);
+  height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  background: #fff;
+  border: 1px solid #eadfcf;
+  border-radius: 8px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nav-search:hover,
+.nav-search:focus-within {
+  border-color: #6f1d24;
+  box-shadow: 0 0 0 3px rgba(111, 29, 36, 0.07);
+}
+
+.nav-search-submit,
+.nav-search-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 0;
+  background: transparent;
+  color: #6f1d24;
+  cursor: pointer;
+}
+
+.nav-search input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  color: #421e20;
+  background: transparent;
+  font-size: 14px;
+}
+
+.nav-search input::placeholder { color: #6b5b50; }
+.nav-search input::-webkit-search-cancel-button { display: none; }
+
+
+/* Premium Category Navigation */
+
+.category-nav {
+  position: relative;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 8px 20px;
+  background: #ffffff;
+  border-top: 1px solid #eadfcf;
+  border-bottom: 1px solid #eadfcf;
+
+  
+}
+.category-nav {
+  position: relative;
+  z-index: 1;
+
+  background: #fffdf9;
+
+  box-shadow:
+    inset 0 5px 9px rgba(66, 30, 32, 0.055),
+    inset 0 -2px 4px rgba(66, 30, 32, 0.025);
+}
+
+/* Golden Lines - Left and Right Only */
+
+.category-nav::before,
+.category-nav::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 10%;
+  height: 2px;
+  transform: translateY(-50%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #cbb77f
+  );
+  pointer-events: none;
+}
+
+.category-nav::before {
+  left: 1%;
+}
+
+.category-nav::after {
+  right: 1%;
+  transform: translateY(-50%) scaleX(-1);
+}
+
+/* Category Buttons */
+
+.category-nav-link {
+  position: relative;
+  z-index: 1;
+
+  height: 38px;
+  padding: 0 14px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  border: 1px solid transparent;
+  border-radius: 50px;
+
+  background: transparent;
+  color: #493d32;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+
+  cursor: pointer;
+  white-space: nowrap;
+
+  transition: color 0.22s ease;
+}
+
+.category-nav-link svg {
+  flex-shrink: 0;
+  color: #766b5c;
+  transition: color 0.25s ease;
+}
+
+/* Hover - koi background nahi, sirf text color */
+
+.category-nav-link:hover {
+  background: transparent;
+  color: #9f1f1f;
+}
+
+.category-nav-link:hover svg {
+  color: #b99a4c;
+}
+
+/* Selected - background/border/shadow sab hataya */
+
+.category-nav-link.active {
+  background: transparent;
+  border-color: transparent;
+  color: #9f1f1f;
+  box-shadow: none;
+}
+
+.category-nav-link.active svg {
+  color: #b99a4c;
+}
+
+.category-nav-link:focus-visible {
+  outline: 2px solid #b99a4c;
+  outline-offset: 3px;
+}
+
+/* Underline - sirf icon + text ki width jitni (padding ke barabar) */
+
+.category-nav-link::after {
+  position: absolute;
+  right: 14px;
+  bottom: -1px;
+  left: 14px;
+  height: 2px;
+  content: "";
+  background: #9f1f1f;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.2s ease;
+}
+
+.category-nav-link.active::after {
+  transform: scaleX(1);
+}
+
 
 /* Logo */
 
@@ -45,8 +243,8 @@
 }
 
 .nav-logo img {
-  width: 52px;
-  height: 52px;
+  width: 58px;
+  height: 58px;
   object-fit: contain;
   flex-shrink: 0;
 }
@@ -62,13 +260,13 @@
 }
 
 .brand__name {
-  color: #9f1f1f;
+  color: #421e20;
   letter-spacing: 1px;
   white-space: nowrap;
   margin: 0;
   font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(12px, 3.5vw, 17px);
-  font-weight:bolder;
+  font-size: clamp(16px, 3.5vw, 20px);
+  font-weight: 800;
   line-height: 1;
 }
 
@@ -89,11 +287,11 @@
 }
 
 .brand__sub {
-  color: #9f1f1f;
+  color: #6f1d24;
   font-family: Arial, sans-serif;
-  font-size: 8px;
-  font-weight: 600;
-  letter-spacing: 3px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 3.2px;
   white-space: nowrap;
   line-height: 1;
 }
@@ -150,22 +348,31 @@
 
 @media (max-width: 768px) {
   .navbar {
-    min-height: 74px;
-    padding: 9px 5%;
+    min-height: 118px;
+    padding: 8px 5% 62px;
+    justify-content: space-between;
   }
 
   .nav-logo {
     gap: 9px;
   }
-
-  .nav-logo img {
-    width: 46px;
-    height: 46px;
-  }
+  .category-nav-link { height: 36px; padding: 0 12px; font-size: 12.5px; }
+  .category-nav-link::after { left: 12px; right: 12px; }
+  .nav-logo img { width: 48px; height: 48px; }
 
   .nav-icons {
     gap: 7px;
   }
+
+  .nav-search {
+    top: 68px;
+    left: 5%;
+    width: 90%;
+    height: 42px;
+    transform: none;
+  }
+
+  .category-nav { min-height: 39px; }
 
   .nav-icon-btn {
     width: 40px;
@@ -180,15 +387,13 @@
     padding-left: 4%;
     padding-right: 4%;
   }
-
+  .category-nav-link { padding: 0 10px; font-size: 11.5px; }
+  .category-nav-link::after { left: 10px; right: 10px; }
   .nav-logo {
     gap: 7px;
   }
 
-  .nav-logo img {
-    width: 40px;
-    height: 40px;
-  }
+  .nav-logo img { width: 42px; height: 42px; }
 
   .brand__name {
     font-size: 14px;
@@ -211,4 +416,7 @@
   .nav-icons {
     gap: 2px;
   }
+
+  .nav-search { left: 4%; width: 92%; }
+  .nav-search input { font-size: 12px; }
 }

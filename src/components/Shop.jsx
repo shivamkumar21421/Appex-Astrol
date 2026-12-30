@@ -1,130 +1,483 @@
-import { useState } from "react";
+import { useState, useEffect, useMemo } from "react";
 import {
   X,
   ShoppingBag,
   Heart,
   ChevronRight,
   ExternalLink,
-  Sparkles,
+  // selectedType,
+  // onTypeChange,
 } from "lucide-react";
 import { categories, products, rudrakshaStatus } from "../data/products";
+import {
+  rudrakshaTypes,
+  getRudrakshaType,
+  countRudrakshaByType,
+} from "../data/rudrakshaGuide";
 import ShopSidebar from "./ShopSidebar";
 import ShopProducts from "./ShopProducts";
 import "./Shop.css";
 
+const PRICE_LABELS = {
+  "under-2500": "Under ₹2,500",
+  "2500-5000": "₹2,500 – ₹5,000",
+  "5000-10000": "₹5,000 – ₹10,000",
+  "above-10000": "Above ₹10,000",
+};
+
+// Non-destructive filter metadata resolver so original 18 Gems objects remain untouched.
+function getProductAttributes(item) {
+  if (item.category === "Rudraksha") {
+    return {
+      subCategory: item.subCategory || "Rudraksha",
+      gender: item.gender || "Unisex",
+      sizeRange: item.sizeRange || "Medium (9–14 mm)",
+      material: item.material || "Natural Bead",
+      availability: item.availability || "In Stock",
+      taxType: item.taxNote || "",
+    };
+  }
+
+  return {
+    subCategory: item.productType || "Gemstone",
+    gender: "Unisex",
+    sizeRange:
+      item.productType === "Ring"
+        ? "Adjustable Ring"
+        : item.productType === "Bracelet"
+          ? "Free Size"
+          : "Standard Loose Gem",
+    material:
+      item.productType === "Ring"
+        ? "Stone with Ring"
+        : item.productType === "Bracelet"
+          ? "Natural Beaded Bracelet"
+          : "Natural Gemstone",
+    availability: "In Stock",
+    taxType: item.taxNote || "GST inclusive",
+  };
+}
+
+function buildFacetOptions(list, key) {
+  const counts = new Map();
+  list.forEach((item) => {
+    const val = getProductAttributes(item)[key];
+    if (!val) return;
+    counts.set(val, (counts.get(val) || 0) + 1);
+  });
+  return Array.from(counts.entries()).map(([value, count]) => ({
+    value,
+    label: value,
+    count,
+  }));
+}
+
+function toggleArrayValue(list, value) {
+  return list.includes(value)
+    ? list.filter((item) => item !== value)
+    : [...list, value];
+}
+
 function Shop({
   initialCategory,
-  onGoHome,
+  selectedCategory: controlledCategory,
+  onCategoryChange: setControlledCategory,
+  selectedType,
+  onTypeChange,
+  searchQuery,
+  onSearchChange: setSearchQuery,
   wishlistIds,
   onToggleWishlist,
   onAddToCart,
 }) {
-  const [selectedCategory, setSelectedCategory] = useState(
-    initialCategory || "All Products"
-  );
+
+  const selectedCategory =
+    controlledCategory || initialCategory || "All Products";
+  const [selectedMukhi, setSelectedMukhi] = useState("all");
   const [priceRange, setPriceRange] = useState("all");
-  const [selectedTypes, setSelectedTypes] = useState([]);
-  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedSubCategories, setSelectedSubCategories] = useState([]);
+  const [selectedGenders, setSelectedGenders] = useState([]);
+  const [selectedSizes, setSelectedSizes] = useState([]);
+  const [selectedMaterials, setSelectedMaterials] = useState([]);
+  const [selectedAvailability, setSelectedAvailability] = useState([]);
+  const [selectedTaxTypes, setSelectedTaxTypes] = useState([]);
   const [sortBy, setSortBy] = useState("featured");
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [activeProduct, setActiveProduct] = useState(null);
 
-  const productTypes = [...new Set(products.map((item) => item.productType))];
+  useEffect(() => {
+    function handleKeyDown(e) {
+      if (e.key === "Escape") {
+        setActiveProduct(null);
+        setMobileFiltersOpen(false);
+      }
+    }
+
+    if (activeProduct || mobileFiltersOpen) {
+      window.addEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = "hidden";
+    }
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = "";
+    };
+  }, [activeProduct, mobileFiltersOpen]);
 
   function formatINR(amount) {
     return `₹${amount.toLocaleString("en-IN")}`;
   }
 
-  function handleToggleType(type) {
-    setSelectedTypes((prev) =>
-      prev.includes(type) ? prev.filter((t) => t !== type) : [...prev, type]
-    );
+  function resetAttributeFilters() {
+    setSelectedSubCategories([]);
+    setSelectedGenders([]);
+    setSelectedSizes([]);
+    setSelectedMaterials([]);
+    setSelectedAvailability([]);
+    setSelectedTaxTypes([]);
+  }
+
+  function handleCategoryChange(categoryName) {
+    if (categoryName === selectedCategory) return;
+    setControlledCategory(categoryName);
+  }
+
+  function handleSelectMukhi(mukhiKey) {
+    setControlledCategory("Rudraksha");
+    setSelectedMukhi(mukhiKey);
   }
 
   function handleClearAll() {
-    setSelectedCategory("All Products");
-    setPriceRange("all");
-    setSelectedTypes([]);
-    setSearchQuery("");
-  }
+  setControlledCategory("All Products");
+  onTypeChange("");
+  setSelectedMukhi("all");
+  setPriceRange("all");
+  resetAttributeFilters();
+  setSearchQuery("");
+}
 
-  const hasActiveFilters =
+
+  // Strictly show only Mukhi types represented in the product catalogue
+  const availableMukhiTypes = useMemo(
+    () =>
+      rudrakshaTypes.filter(
+        (type) => countRudrakshaByType(products, type.key) > 0,
+      ),
+    [],
+  );
+
+  // Scope 1: Category filter
+  const categoryScopeProducts = useMemo(() => {
+    if (selectedCategory === "All Products") return products;
+    return products.filter((item) => item.category === selectedCategory);
+  }, [selectedCategory]);
+
+  // Scope 2: Mukhi filter (only applies on Rudraksha)
+  const scopedProducts = useMemo(() => {
+    if (selectedCategory === "Rudraksha" && selectedMukhi !== "all") {
+      return categoryScopeProducts.filter(
+        (item) => item.productType === selectedMukhi,
+      );
+    }
+    return categoryScopeProducts;
+  }, [categoryScopeProducts, selectedCategory, selectedMukhi]);
+
+  const typeScopeProducts = useMemo(() => {
+    if (!selectedType) return scopedProducts;
+    return scopedProducts.filter(
+      (item) => getProductAttributes(item).subCategory === selectedType,
+    );
+  }, [scopedProducts, selectedType]);
+
+  // Dynamic sidebar facets with real counts scoped to active category
+  const filterFacets = useMemo(() => {
+    return {
+      subCategory: buildFacetOptions(categoryScopeProducts, "subCategory"),
+      gender: buildFacetOptions(categoryScopeProducts, "gender"),
+      sizeRange: buildFacetOptions(categoryScopeProducts, "sizeRange"),
+      material: buildFacetOptions(categoryScopeProducts, "material"),
+      availability: buildFacetOptions(categoryScopeProducts, "availability"),
+      taxType:
+        selectedCategory === "Gems"
+          ? buildFacetOptions(categoryScopeProducts, "taxType")
+          : [],
+    };
+  }, [categoryScopeProducts, selectedCategory]);
+
+  // Scope 3: Apply all active filters together
+  const filteredProducts = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+
+    return typeScopeProducts.filter((item) => {
+      const attrs = getProductAttributes(item);
+
+      const matchesPrice =
+        priceRange === "all" ||
+        (priceRange === "under-2500" && item.price < 2500) ||
+        (priceRange === "2500-5000" &&
+          item.price >= 2500 &&
+          item.price <= 5000) ||
+        (priceRange === "5000-10000" &&
+          item.price > 5000 &&
+          item.price <= 10000) ||
+        (priceRange === "above-10000" && item.price > 10000);
+
+      const matchesSubCategory =
+        selectedSubCategories.length === 0 ||
+        selectedSubCategories.includes(attrs.subCategory);
+
+      const matchesGender =
+        selectedGenders.length === 0 || selectedGenders.includes(attrs.gender);
+
+      const matchesSize =
+        selectedSizes.length === 0 || selectedSizes.includes(attrs.sizeRange);
+
+      const matchesMaterial =
+        selectedMaterials.length === 0 ||
+        selectedMaterials.includes(attrs.material);
+
+      const matchesAvailability =
+        selectedAvailability.length === 0 ||
+        selectedAvailability.includes(attrs.availability);
+
+      const matchesTax =
+        selectedCategory !== "Gems" ||
+        selectedTaxTypes.length === 0 ||
+        selectedTaxTypes.includes(attrs.taxType);
+
+      const matchesSearch =
+        !query ||
+        item.name.toLowerCase().includes(query) ||
+        item.category.toLowerCase().includes(query) ||
+        (item.productType && item.productType.toLowerCase().includes(query)) ||
+        attrs.subCategory.toLowerCase().includes(query) ||
+        attrs.material.toLowerCase().includes(query) ||
+        (item.description && item.description.toLowerCase().includes(query));
+
+      return (
+        matchesPrice &&
+        matchesSubCategory &&
+        matchesGender &&
+        matchesSize &&
+        matchesMaterial &&
+        matchesAvailability &&
+        matchesTax &&
+        matchesSearch
+      );
+    });
+  }, [
+    typeScopeProducts,
+    priceRange,
+    selectedSubCategories,
+    selectedGenders,
+    selectedSizes,
+    selectedMaterials,
+    selectedAvailability,
+    selectedTaxTypes,
+    selectedCategory,
+    searchQuery,
+  ]);
+
+  // Scope 4: Sort a copy of the filtered array
+  const sortedProducts = useMemo(() => {
+    return [...filteredProducts].sort((a, b) => {
+      if (sortBy === "price-low") return a.price - b.price;
+      if (sortBy === "price-high") return b.price - a.price;
+      if (sortBy === "name-az") return a.name.localeCompare(b.name);
+      return Number(b.featured) - Number(a.featured);
+    });
+  }, [filteredProducts, sortBy]);
+
+  const activeMukhiInfo =
+    selectedCategory === "Rudraksha" && selectedMukhi !== "all"
+      ? getRudrakshaType(selectedMukhi)
+      : null;
+
+  const hasDemoItemsVisible = sortedProducts.some((item) => item.isDemo);
+
+  const hasActiveFilters = selectedType !== "" ||
     selectedCategory !== "All Products" ||
+    selectedMukhi !== "all" ||
     priceRange !== "all" ||
-    selectedTypes.length > 0 ||
+    selectedSubCategories.length > 0 ||
+    selectedGenders.length > 0 ||
+    selectedSizes.length > 0 ||
+    selectedMaterials.length > 0 ||
+    selectedAvailability.length > 0 ||
+    selectedTaxTypes.length > 0 ||
     searchQuery.trim() !== "";
 
-  // 1. Filter products using basic JavaScript filter()
-  const filteredProducts = products.filter((item) => {
-    const matchesCategory =
-      selectedCategory === "All Products" || item.category === selectedCategory;
-
-    const matchesPrice =
-      priceRange === "all" ||
-      (priceRange === "under-2500" && item.price < 2500) ||
-      (priceRange === "2500-5000" && item.price >= 2500 && item.price <= 5000) ||
-      (priceRange === "5000-10000" && item.price > 5000 && item.price <= 10000) ||
-      (priceRange === "above-10000" && item.price > 10000);
-
-    const matchesType =
-      selectedTypes.length === 0 || selectedTypes.includes(item.productType);
-
-    const query = searchQuery.trim().toLowerCase();
-    const matchesSearch =
-      !query ||
-      item.name.toLowerCase().includes(query) ||
-      item.category.toLowerCase().includes(query);
-
-    return matchesCategory && matchesPrice && matchesType && matchesSearch;
+  // Build removable active filter chips
+  const activeChips = [];
+  if (selectedType) {
+  activeChips.push({
+    id: "type",
+    label: selectedType,
+    onRemove: () => onTypeChange(""),
   });
+}
 
-  // 2. Sort a copy of the filtered array using basic JavaScript sort()
-  const sortedProducts = [...filteredProducts].sort((a, b) => {
-    if (sortBy === "price-low") return a.price - b.price;
-    if (sortBy === "price-high") return b.price - a.price;
-    if (sortBy === "name-az") return a.name.localeCompare(b.name);
-    return Number(b.featured) - Number(a.featured);
+  if (selectedCategory !== "All Products") {
+    activeChips.push({
+      id: "cat",
+      label: selectedCategory,
+      onRemove: () => handleCategoryChange("All Products"),
+    });
+  }
+  if (selectedCategory === "Rudraksha" && selectedMukhi !== "all") {
+    activeChips.push({
+      id: "mukhi",
+      label: selectedMukhi,
+      onRemove: () => setSelectedMukhi("all"),
+    });
+  }
+  if (priceRange !== "all") {
+    activeChips.push({
+      id: "price",
+      label: PRICE_LABELS[priceRange],
+      onRemove: () => setPriceRange("all"),
+    });
+  }
+  selectedSubCategories.forEach((val) => {
+    activeChips.push({
+      id: `sub-${val}`,
+      label: val,
+      onRemove: () =>
+        setSelectedSubCategories((prev) => prev.filter((v) => v !== val)),
+    });
   });
+  selectedGenders.forEach((val) => {
+    activeChips.push({
+      id: `gen-${val}`,
+      label: val,
+      onRemove: () =>
+        setSelectedGenders((prev) => prev.filter((v) => v !== val)),
+    });
+  });
+  selectedSizes.forEach((val) => {
+    activeChips.push({
+      id: `size-${val}`,
+      label: val,
+      onRemove: () => setSelectedSizes((prev) => prev.filter((v) => v !== val)),
+    });
+  });
+  selectedMaterials.forEach((val) => {
+    activeChips.push({
+      id: `mat-${val}`,
+      label: val,
+      onRemove: () =>
+        setSelectedMaterials((prev) => prev.filter((v) => v !== val)),
+    });
+  });
+  selectedAvailability.forEach((val) => {
+    activeChips.push({
+      id: `avail-${val}`,
+      label: val,
+      onRemove: () =>
+        setSelectedAvailability((prev) => prev.filter((v) => v !== val)),
+    });
+  });
+  selectedTaxTypes.forEach((val) => {
+    activeChips.push({
+      id: `tax-${val}`,
+      label: val,
+      onRemove: () =>
+        setSelectedTaxTypes((prev) => prev.filter((v) => v !== val)),
+    });
+  });
+  if (searchQuery.trim() !== "") {
+    activeChips.push({
+      id: "search",
+      label: `"${searchQuery.trim()}"`,
+      onRemove: () => setSearchQuery(""),
+    });
+  }
+
+  const totalLiveGems = products.filter((p) => p.category === "Gems").length;
+  const totalRudrakshaItems = products.filter(
+    (p) => p.category === "Rudraksha",
+  ).length;
+
+  const activeAttrs = activeProduct
+    ? getProductAttributes(activeProduct)
+    : null;
 
   return (
-    <section className="shop-page">
-      {/* Store Header */}
+    <section className="shop-page" id="store">
+      {/* Compact Store Header */}
       <div className="shop-header">
         <div className="shop-header-inner">
-          {/* <nav className="shop-breadcrumb" aria-label="Breadcrumb">
-            <button type="button" onClick={onGoHome}>
-              Home
+          <nav className="shop-breadcrumb" aria-label="Breadcrumb">
+            <button
+              type="button"
+              onClick={() => handleCategoryChange("All Products")}>
+              Shop
             </button>
-            <ChevronRight size={14} />
-            <span>Shop</span>
             {selectedCategory !== "All Products" && (
               <>
-                <ChevronRight size={14} />
-                <span>{selectedCategory}</span>
+                <ChevronRight size={13} aria-hidden="true" />
+                {activeMukhiInfo ? (
+                  <button type="button" onClick={() => setSelectedMukhi("all")}>
+                    {selectedCategory}
+                  </button>
+                ) : (
+                  <span aria-current="page">{selectedCategory}</span>
+                )}
               </>
             )}
-          </nav> */}
+            {activeMukhiInfo && (
+              <>
+                <ChevronRight size={13} aria-hidden="true" />
+                <span aria-current="page">{activeMukhiInfo.key}</span>
+              </>
+            )}
+          </nav>
 
           <div className="shop-header-row">
-            <div>
+            <div className="shop-header-copy">
               <h1>
-                Shop <span>Rudraksha &amp; Gems</span>
+                {selectedCategory === "Rudraksha" ? (
+                  activeMukhiInfo ? (
+                    <>
+                      {activeMukhiInfo.key} <span>Rudraksha</span>
+                    </>
+                  ) : (
+                    <>
+                      Sacred <span>Rudraksha</span>
+                    </>
+                  )
+                ) : selectedCategory === "Gems" ? (
+                  <>
+                    Natural <span>Jyotish Gems</span>
+                  </>
+                ) : (
+                  <>
+                    Sacred <span>Rudraksha &amp; Gems</span>
+                  </>
+                )}
               </h1>
               <p>
-                Actual product catalogue imported from AstroSanatani Lifestyle—
-                browse natural Jyotish Ratnas and check updates on our upcoming
-                Rudraksha collection.
+                {selectedCategory === "Rudraksha"
+                  ? "Filter by Mukhi (Face), form, material, size, and availability."
+                  : selectedCategory === "Gems"
+                    ? "Authentic natural gemstones curated from AstroSanatani Lifestyle."
+                    : "Browse natural Jyotish gemstones and demo Rudraksha catalogue previews."}
               </p>
             </div>
 
-            <div className="shop-total-pill">
-              <strong>{products.length}</strong> Live Gems
+            <div className="shop-header-stats">
+              <div className="shop-total-pill">
+                <strong>{totalLiveGems}</strong> Live Gems
+              </div>
+              <div className="shop-total-pill muted">
+                <strong>{totalRudrakshaItems}</strong> Demo Rudraksha
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Main Store Layout: Left Sidebar + Right Product Listing */}
+      {/* Main Split Store Layout: Narrow Isha-style Sidebar + 3-Col Product Grid */}
       <div className="shop-layout">
         {mobileFiltersOpen && (
           <div
@@ -136,100 +489,86 @@ function Shop({
         <ShopSidebar
           categories={categories}
           products={products}
-          productTypes={productTypes}
+          availableMukhiTypes={availableMukhiTypes}
           selectedCategory={selectedCategory}
-          onCategoryChange={setSelectedCategory}
+          onCategoryChange={handleCategoryChange}
+          selectedMukhi={selectedMukhi}
+          onSelectMukhi={handleSelectMukhi}
           priceRange={priceRange}
           onPriceRangeChange={setPriceRange}
-          selectedTypes={selectedTypes}
-          onToggleType={handleToggleType}
+          facets={filterFacets}
+          selectedSubCategories={selectedSubCategories}
+          onToggleSubCategory={(val) =>
+            setSelectedSubCategories((prev) => toggleArrayValue(prev, val))
+          }
+          selectedGenders={selectedGenders}
+          onToggleGender={(val) =>
+            setSelectedGenders((prev) => toggleArrayValue(prev, val))
+          }
+          selectedSizes={selectedSizes}
+          onToggleSize={(val) =>
+            setSelectedSizes((prev) => toggleArrayValue(prev, val))
+          }
+          selectedMaterials={selectedMaterials}
+          onToggleMaterial={(val) =>
+            setSelectedMaterials((prev) => toggleArrayValue(prev, val))
+          }
+          selectedAvailability={selectedAvailability}
+          onToggleAvailability={(val) =>
+            setSelectedAvailability((prev) => toggleArrayValue(prev, val))
+          }
+          selectedTaxTypes={selectedTaxTypes}
+          onToggleTaxType={(val) =>
+            setSelectedTaxTypes((prev) => toggleArrayValue(prev, val))
+          }
           onClearAll={handleClearAll}
           hasActiveFilters={hasActiveFilters}
+          activeFilterCount={activeChips.length}
+          resultCount={sortedProducts.length}
           mobileOpen={mobileFiltersOpen}
           onCloseMobile={() => setMobileFiltersOpen(false)}
         />
 
-        {selectedCategory === "Rudraksha" ? (
-          <div className="rudraksha-coming-card">
-            <div className="rudraksha-coming-image">
-              <img
-                src={rudrakshaStatus.showcaseImage}
-                alt={rudrakshaStatus.showcaseTitle}
-              />
-            </div>
-
-            <div className="rudraksha-coming-body">
-              <span className="rudraksha-coming-tag">
-                <Sparkles size={14} />
-                Rudraksha Collection
-              </span>
-              <h2>{rudrakshaStatus.title}</h2>
-              <p>{rudrakshaStatus.message}</p>
-              <p className="rudraksha-coming-sub">
-                Showcase item on homepage:{" "}
-                <strong>{rudrakshaStatus.showcaseTitle}</strong> (no active
-                online price is listed on the live Rudraksha collection page
-                yet).
-              </p>
-
-              <div className="rudraksha-coming-actions">
-                <button
-                  type="button"
-                  className="rudraksha-primary-btn"
-                  onClick={() => setSelectedCategory("Gems")}
-                >
-                  Explore {products.length} Live Gems
-                </button>
-                <a
-                  href={rudrakshaStatus.sourceUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="rudraksha-external-link"
-                >
-                  View Official Page <ExternalLink size={15} />
-                </a>
-              </div>
-            </div>
-          </div>
-        ) : (
-          <ShopProducts
-            products={sortedProducts}
-            totalCatalogCount={products.length}
-            sortBy={sortBy}
-            onSortChange={setSortBy}
-            searchQuery={searchQuery}
-            onSearchChange={setSearchQuery}
-            onOpenMobileFilters={() => setMobileFiltersOpen(true)}
-            onClearAll={handleClearAll}
-            hasActiveFilters={hasActiveFilters}
-            wishlistIds={wishlistIds}
-            onToggleWishlist={onToggleWishlist}
-            onAddToCart={onAddToCart}
-            onViewDetails={setActiveProduct}
-          />
-        )}
+        <ShopProducts
+          products={sortedProducts}
+          scopedCount={typeScopeProducts.length}
+          selectedCategory={selectedCategory}
+          activeMukhiInfo={activeMukhiInfo}
+          onSelectMukhi={handleSelectMukhi}
+          hasDemoItemsVisible={hasDemoItemsVisible}
+          demoNotice={rudrakshaStatus.demoNotice}
+          sortBy={sortBy}
+          onSortChange={setSortBy}
+          searchQuery={searchQuery}
+          onSearchChange={setSearchQuery}
+          activeChips={activeChips}
+          onOpenMobileFilters={() => setMobileFiltersOpen(true)}
+          onClearAll={handleClearAll}
+          hasActiveFilters={hasActiveFilters}
+          wishlistIds={wishlistIds}
+          onToggleWishlist={onToggleWishlist}
+          onAddToCart={onAddToCart}
+          onViewDetails={setActiveProduct}
+        />
       </div>
 
       {/* Product Details Modal */}
       {activeProduct && (
         <div
           className="details-modal-overlay"
-          onClick={() => setActiveProduct(null)}
-        >
+          onClick={() => setActiveProduct(null)}>
           <div
             className="details-modal-card"
             onClick={(e) => e.stopPropagation()}
             role="dialog"
             aria-modal="true"
-            aria-label={activeProduct.name}
-          >
+            aria-label={activeProduct.name}>
             <button
               type="button"
               className="details-modal-close"
               onClick={() => setActiveProduct(null)}
-              aria-label="Close product details"
-            >
-              <X size={20} />
+              aria-label="Close product details">
+              <X size={18} />
             </button>
 
             <div className="details-modal-image">
@@ -237,9 +576,15 @@ function Shop({
             </div>
 
             <div className="details-modal-body">
-              <span className="details-modal-cat">
-                {activeProduct.category} • {activeProduct.productType}
-              </span>
+              <div className="details-modal-eyebrow">
+                <span className="details-modal-cat">
+                  {activeProduct.category} &bull; {activeProduct.productType}
+                </span>
+                {activeProduct.isDemo && (
+                  <span className="details-demo-pill">Demo Record</span>
+                )}
+              </div>
+
               <h2>{activeProduct.name}</h2>
 
               <div className="details-modal-price">
@@ -248,7 +593,11 @@ function Shop({
                   activeProduct.oldPrice > activeProduct.price && (
                     <del>{formatINR(activeProduct.oldPrice)}</del>
                   )}
-                <span className="details-tax-pill">{activeProduct.taxNote}</span>
+                {activeProduct.taxNote && (
+                  <span className="details-tax-pill">
+                    {activeProduct.taxNote}
+                  </span>
+                )}
               </div>
 
               {activeProduct.description ? (
@@ -256,9 +605,44 @@ function Shop({
                   {activeProduct.description}
                 </p>
               ) : (
-                <p className="details-modal-text">
+                <p className="details-modal-text muted">
                   No additional description is listed on the source product card
                   for this item.
+                </p>
+              )}
+
+              {activeAttrs && (
+                <dl className="details-spec-grid">
+                  <div>
+                    <dt>Type</dt>
+                    <dd>{activeAttrs.subCategory}</dd>
+                  </div>
+                  <div>
+                    <dt>Material</dt>
+                    <dd>{activeAttrs.material}</dd>
+                  </div>
+                  <div>
+                    <dt>Size</dt>
+                    <dd>{activeAttrs.sizeRange}</dd>
+                  </div>
+                  <div>
+                    <dt>Availability</dt>
+                    <dd
+                      className={
+                        activeAttrs.availability === "Out of Stock"
+                          ? "spec-out"
+                          : "spec-in"
+                      }>
+                      {activeAttrs.availability}
+                    </dd>
+                  </div>
+                </dl>
+              )}
+
+              {activeProduct.isDemo && (
+                <p className="details-demo-note">
+                  Development placeholder listing only — not live AstroSanatani
+                  inventory, certification, or pricing.
                 </p>
               )}
 
@@ -267,9 +651,8 @@ function Shop({
                   href={activeProduct.sourceUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="details-source-link"
-                >
-                  View on AstroSanatani Lifestyle <ExternalLink size={14} />
+                  className="details-source-link">
+                  View on AstroSanatani Lifestyle <ExternalLink size={13} />
                 </a>
               )}
 
@@ -277,13 +660,15 @@ function Shop({
                 <button
                   type="button"
                   className="details-add-btn"
+                  disabled={activeAttrs?.availability === "Out of Stock"}
                   onClick={() => {
                     onAddToCart(activeProduct);
                     setActiveProduct(null);
-                  }}
-                >
-                  <ShoppingBag size={17} />
-                  Add to Cart
+                  }}>
+                  <ShoppingBag size={16} />
+                  {activeAttrs?.availability === "Out of Stock"
+                    ? "Out of Stock"
+                    : "Add to Cart"}
                 </button>
 
                 <button
@@ -291,17 +676,18 @@ function Shop({
                   className={`details-wish-btn ${
                     wishlistIds.includes(activeProduct.id) ? "saved" : ""
                   }`}
-                  onClick={() => onToggleWishlist(activeProduct.id)}
-                >
+                  onClick={() => onToggleWishlist(activeProduct.id)}>
                   <Heart
-                    size={17}
+                    size={16}
                     fill={
                       wishlistIds.includes(activeProduct.id)
                         ? "#6f1d24"
                         : "none"
                     }
                   />
-                  {wishlistIds.includes(activeProduct.id) ? "Saved" : "Wishlist"}
+                  {wishlistIds.includes(activeProduct.id)
+                    ? "Saved"
+                    : "Wishlist"}
                 </button>
               </div>
             </div>

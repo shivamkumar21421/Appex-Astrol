@@ -31,7 +31,7 @@ select {
 /* Keep anchor targets cleanly visible below the sticky navbar */
 section[id],
 footer[id] {
-  scroll-margin-top: 84px;
+  scroll-margin-top: 160px;
 }
 
 img {

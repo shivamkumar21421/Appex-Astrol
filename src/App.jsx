@@ -14,7 +14,10 @@ function App() {
   const [shopInitialCategory, setShopInitialCategory] =
     useState("All Products");
   const [shopKey, setShopKey] = useState(0);
+  const [selectedCategory, setSelectedCategory] = useState("All Products");
+  const [searchQuery, setSearchQuery] = useState("");
   const [cartItems, setCartItems] = useState([]);
+  const [selectedType, setSelectedType] = useState("");
   const [wishlistIds, setWishlistIds] = useState([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isWishlistOpen, setIsWishlistOpen] = useState(false);
@@ -47,11 +50,22 @@ function App() {
 
   // Open the full Shop page pre-filtered to a chosen category
   function handleOpenShopCategory(categoryName) {
-    setShopInitialCategory(categoryName || "All Products");
-    setShopKey((prev) => prev + 1);
-    setCurrentPage("shop");
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
+  setShopInitialCategory(categoryName || "All Products");
+  setSelectedCategory(categoryName || "All Products");
+  setSelectedType("");
+  setShopKey((prev) => prev + 1);
+  setCurrentPage("shop");
+
+  setTimeout(() => {
+    const store = document.getElementById("store");
+    if (!store) return;
+    window.scrollTo({
+      top: store.getBoundingClientRect().top + window.scrollY - 150,
+      behavior: "smooth",
+    });
+  }, 0);
+}
+
 
   // Add a product to cart (or increase quantity if already in cart)
   function handleAddToCart(product) {
@@ -110,8 +124,15 @@ function App() {
       <Navbar
         currentPage={currentPage}
         onNavigate={handleNavigate}
+        selectedType={selectedType}
+onTypeChange={setSelectedType}
+
         cartCount={cartCount}
         wishlistCount={wishlistIds.length}
+        searchQuery={searchQuery}
+        onSearchChange={setSearchQuery}
+        selectedCategory={selectedCategory}
+        onCategoryChange={setSelectedCategory}
         onOpenCart={() => {
           setIsWishlistOpen(false);
           setIsCartOpen(true);
@@ -125,8 +146,15 @@ function App() {
       <Hero onOpenShopCategory={handleOpenShopCategory} />
 
       <Shop
-        key={shopKey}
+        key={`${shopKey}-${selectedCategory}`}        
         initialCategory={shopInitialCategory}
+        selectedType={selectedType}
+onTypeChange={setSelectedType}
+
+        selectedCategory={selectedCategory}
+        onCategoryChange={setSelectedCategory}
+        searchQuery={searchQuery}
+        onSearchChange={setSearchQuery}
         wishlistIds={wishlistIds}
         onToggleWishlist={handleToggleWishlist}
         onAddToCart={handleAddToCart}
