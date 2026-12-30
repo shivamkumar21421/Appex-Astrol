@@ -95,7 +95,7 @@ function ShopSidebar({
       </div>
 
       {/* Product Type Checkboxes */}
-      <div className="sidebar-block">
+      {/* <div className="sidebar-block">
         <h4>Product Type</h4>
         <div className="sidebar-check-list">
           {productTypes.map((type) => (
@@ -109,7 +109,7 @@ function ShopSidebar({
             </label>
           ))}
         </div>
-      </div>
+      </div> */}
 
       {/* Clear All Filters */}
       <button

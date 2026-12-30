@@ -224,13 +224,22 @@
   }
 }
 
+
+
+
+
+
+
+
+
 /* Independent Product Scrolling */
 
 .shop-products-scroll {
-  max-height: 100vh;
+  max-height: calc(100vh );
   overflow-y: auto;
   overflow-x: hidden;
   padding: 2px 5px 12px 2px;
+  overscroll-behavior-y: auto;
 }
 
 /* Scrollbar Styling */

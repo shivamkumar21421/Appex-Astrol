@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { products } from "./data/products";
 
+
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Footer from "./components/Footer";
@@ -23,13 +24,13 @@ function App() {
     setIsCartOpen(false);
     setIsWishlistOpen(false);
 
-    if (page === "shop") {
-      setShopInitialCategory("All Products");
-      setShopKey((prev) => prev + 1);
-      setCurrentPage("shop");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      return;
-    }
+    // if (page === "shop") {
+    //   setShopInitialCategory("All Products");
+    //   setShopKey((prev) => prev + 1);
+    //   setCurrentPage("shop");
+    //   window.scrollTo({ top: 0, behavior: "smooth" });
+    //   return;
+    // }
 
     setCurrentPage("home");
     setTimeout(() => {
@@ -60,7 +61,7 @@ function App() {
         return prevItems.map((item) =>
           item.id === product.id
             ? { ...item, quantity: item.quantity + 1 }
-            : item
+            : item,
         );
       }
       return [...prevItems, { ...product, quantity: 1 }];
@@ -74,15 +75,15 @@ function App() {
         .map((item) =>
           item.id === productId
             ? { ...item, quantity: item.quantity + change }
-            : item
+            : item,
         )
-        .filter((item) => item.quantity > 0)
+        .filter((item) => item.quantity > 0),
     );
   }
 
   function handleRemoveFromCart(productId) {
     setCartItems((prevItems) =>
-      prevItems.filter((item) => item.id !== productId)
+      prevItems.filter((item) => item.id !== productId),
     );
   }
 
@@ -95,12 +96,14 @@ function App() {
     setWishlistIds((prevIds) =>
       prevIds.includes(productId)
         ? prevIds.filter((id) => id !== productId)
-        : [...prevIds, productId]
+        : [...prevIds, productId],
     );
   }
 
   const cartCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
-  const wishlistItems = products.filter((item) => wishlistIds.includes(item.id));
+  const wishlistItems = products.filter((item) =>
+    wishlistIds.includes(item.id),
+  );
 
   return (
     <>
@@ -119,29 +122,15 @@ function App() {
         }}
       />
 
-      <main>
-        {currentPage === "shop" ? (
-          <Shop
-            key={shopKey}
-            initialCategory={shopInitialCategory}
-            wishlistIds={wishlistIds}
-            onToggleWishlist={handleToggleWishlist}
-            onAddToCart={handleAddToCart}
-          />
-        ) : (
-          <>
-            <Hero onOpenShopCategory={handleOpenShopCategory} />
+      <Hero onOpenShopCategory={handleOpenShopCategory} />
 
-            <Shop
-            key={shopKey}
-            initialCategory={shopInitialCategory}
-            wishlistIds={wishlistIds}
-            onToggleWishlist={handleToggleWishlist}
-            onAddToCart={handleAddToCart}
-          />
-          </>
-        )}
-      </main>
+      <Shop
+        key={shopKey}
+        initialCategory={shopInitialCategory}
+        wishlistIds={wishlistIds}
+        onToggleWishlist={handleToggleWishlist}
+        onAddToCart={handleAddToCart}
+      />
 
       <Footer onNavigate={handleNavigate} />
 
